@@ -11,8 +11,8 @@ endpoints. The [API reference](reference.md) documents each endpoint one
 by one.
 
 /// warning | Experimental
-The API is under development, meaning `v0` is experimental. During Beta
-there is no backwards-compatibility guarantee: endpoints, parameters, and
+The API is under development, so `v0` is experimental. There is no
+backwards-compatibility guarantee: endpoints, parameters, and
 responses can change in any release, and `v0` can change in ways that break
 existing scripts. The move to `v1` will also not preserve backwards
 compatibility.
@@ -40,9 +40,9 @@ with the unit's address.
 
 ## Authentication
 
-The Beta API has no authentication. Anyone who can reach port `36300` can
-download the unit's full CAN history. This matches the portal, which is also
-unauthenticated in Beta.
+The API has no authentication. Anyone who can reach port `36300` can
+download the unit's full CAN history. The portal also has no
+authentication.
 
 Edge Insights assumes it runs on a trusted network. Restrict access at the
 network layer: keep the unit on a private network, or reach it over a VPN.
@@ -72,9 +72,9 @@ Each endpoint's own error codes are listed with it in the
 
 ## Timestamps
 
-All timestamps in the API — the `from` and `to` query parameters and the
-`cut_points_us` values in a size estimate — are **microseconds** since the
-Unix epoch. For example, `1752700000000000` is a whole number of
+All timestamps in the API are **microseconds** since the Unix epoch. This
+includes the `from` and `to` query parameters and the `cut_points_us` values
+in a size estimate. For example, `1752700000000000` is a whole number of
 microseconds, not seconds or milliseconds.
 
 ## Streaming and retention
@@ -92,7 +92,7 @@ nothing is skipped and only the missing remainder is sent:
 
 ```bash
 curl -f -o part2.zst \
-  'http://localhost:36300/api/v0/logs/raw?interface=can0&from=1752700123000000'
+  'http://localhost:36300/api/v0/logs/raw?bus=b1a2b3c4d&from=1752700123000000'
 cat part1-good-prefix.zst part2.zst | zstd -d > full.bin
 ```
 
@@ -105,12 +105,12 @@ from "never recorded".
 
 ## Endpoints
 
-Start with `logs/interfaces`. It gives you the interface names that every
-other endpoint needs.
+Start with `logs/buses`. It gives you the bus IDs that the download
+endpoints need.
 
 | Endpoint | What it returns |
 | --- | --- |
-| [`GET /api/v0/logs/interfaces`](reference.md#logs-interfaces) | Interfaces with stored data or attached now, and their state |
+| [`GET /api/v0/logs/buses`](reference.md#logs-buses) | Configured buses and buses with stored data, with their IDs, names, channels and state |
 | [`GET /api/v0/logs/raw`](reference.md#logs-raw) | Raw CAN frames, as a compact binary stream, as candump text, or as an ASAM MF4 file |
 | [`GET /api/v0/logs/decoded`](reference.md#logs-decoded) | DBC-decoded signals, as a binary stream |
 | [`GET /api/v0/logs/raw/estimate`](reference.md#logs-estimate) | Export size estimate and slice boundaries for a range |

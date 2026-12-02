@@ -10,7 +10,7 @@ the export.
 
 ## Range
 
-Select an **Interface** and a time range. Select a preset under **Last**,
+Select the **Bus** to export and a time range. Select a preset under **Last**,
 e.g. **15 min**, or **All recorded**. You can also set explicit **From** and
 **To** times. Leave From empty to start at the oldest recorded frame, and To
 empty for the current time.
@@ -24,6 +24,10 @@ can be smaller than estimated.
 
 Select **Export log** to start. When the export finishes, a notice at the
 top of the page names the file in your Downloads folder.
+
+Export file names start with the bus name, followed by the start and end
+times in UTC, e.g. `Powertrain_20260722-100000_20260722-110000.log`.
+Characters that are not letters, digits, `-` or `_` become `_`.
 
 ![Export finished](../images/portal/export-log/done.png)
 
@@ -68,8 +72,8 @@ Vector Logging Converter.
 
 ## Anomalies in this range
 
-Anomalies in the selected range are listed below the range, each with its
-own export button. Use this to export only the data around an anomaly
+Anomalies of the selected bus in the selected range are listed below the
+range, each with its own export button. Use this to export only the data around an anomaly
 instead of the whole range.
 
 By default, **Padding** is set to **Minimal**. The export then holds about
@@ -81,7 +85,7 @@ after the anomaly, select ±10 s, ±30 s, or ±60 s.
 ## Export from a dashboard
 
 Each [dashboard](dashboards.md) has an **Export** button at the top. It
-opens Export Log with the interface and time range of the dashboard, so you
+opens Export Log with the bus and time range of the dashboard, so you
 can export a range you found on a chart. The back arrow next to the page
 title returns to the dashboard.
 

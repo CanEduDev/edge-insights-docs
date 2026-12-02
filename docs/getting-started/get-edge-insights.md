@@ -1,13 +1,12 @@
 # Getting Edge Insights
 
-You get Edge Insights from the CanEduDev store. During the beta, the
-license is free.
+You get Edge Insights from the CanEduDev store. The license is free.
 
 Ordering the license creates an account on canedudev.com. The account
 gives you the download links and your license key. You need the key to
 activate Edge Insights after you install it.
 
-## Order the beta license
+## Order a license
 
 1. Open the
    [Edge Insights Beta License key](https://www.canedudev.com/product/edge-insights-beta-license-key/)
@@ -37,7 +36,7 @@ The download link in the email opens the Software Download page of your
 account. You can also open it at any time: log in to canedudev.com and go
 to
 [Software Download](https://www.canedudev.com/my-account/software-downloads/).
-During the beta, the page shows the latest version only.
+The page shows the latest version only.
 
 ![Account: Software Download](../images/getting-started/get-edge-insights-03-software-download.png)
 
@@ -63,10 +62,9 @@ Insights license key is listed under **Product license key**.
 You enter the key in the portal after you install Edge Insights. See
 [Activate the license](first-run.md#activate-the-license).
 
-## Beta license terms
+## License terms
 
-- The beta license is free.
-- It is valid until the end of the beta, in January 2027.
+- The license is free.
 - Each activation is tied to one device. One key can activate several
   devices, up to the limit shown under **Activations**.
 - To free an activation, deactivate the key on that device. See

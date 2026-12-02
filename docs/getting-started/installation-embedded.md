@@ -20,6 +20,7 @@ instead, see [Installing on a Linux desktop](installation-linux.md).
   bus for testing without hardware
 - `sudo` / root access to run the installer
 - About 1 GB of free space for the install location, `/opt` by default
+- On a GQA HELIX device, you can record from at most two buses
 
 ## Install
 
@@ -77,8 +78,8 @@ instead, see [Installing on a Linux desktop](installation-linux.md).
     `http://<device-hostname-or-ip>:36300`
 
     On the device itself it is also available at
-    <http://localhost:36300>. From there, select the CAN interface to
-    capture and upload a DBC file to start decoding signals.
+    <http://localhost:36300>. From there, select the CAN channels to
+    record and upload a DBC file to start decoding signals.
 
     Reaching the device through a custom DNS name, a reverse proxy, or a
     tunnel instead of its hostname or IP needs an extra step: see
@@ -140,8 +141,9 @@ sudo ./install.sh --boot-autostart
 ```
 
 The installer remembers this choice, and `--no-boot-autostart` turns it
-off again. With it on, the Bus tab in Settings gains a **Boot Autostart**
-option that controls whether capture also starts, or only the portal. See
+off again. With it on, each bus in Settings gains a **Boot Autostart**
+option that controls whether recording on that bus also starts, or only the
+portal. See
 [Boot Autostart](../portal/settings.md#boot-autostart).
 
 ## Uninstall
