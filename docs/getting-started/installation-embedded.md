@@ -20,7 +20,6 @@ instead, see [Installing on a Linux desktop](installation-linux.md).
   bus for testing without hardware
 - `sudo` / root access to run the installer
 - About 1 GB of free space for the install location, `/opt` by default
-- On a GQA HELIX device, you can record from at most two buses
 
 ## Install
 

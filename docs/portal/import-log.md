@@ -37,9 +37,7 @@ If the channel has no bus, the import creates one. The new bus gets a name
 from the channel, e.g. `can0`, and the bitrates of the import. Change the
 name and the other settings later in [Settings](settings.md). If the new
 bus makes the storage of another bus smaller than its stored data, the
-portal asks you to confirm that the oldest data is deleted. On a device
-with a bus limit, e.g. a GQA HELIX device with two buses, an import that
-needs a new bus is refused at the limit.
+portal asks you to confirm that the oldest data is deleted.
 
 ## Options
 

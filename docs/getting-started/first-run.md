@@ -78,9 +78,6 @@ last step.
     decoded signals and learned baseline of each checked channel. The DBC
     file and the settings are kept.
 
-    On a device with a bus limit, e.g. a GQA HELIX device, you cannot check
-    more channels than the limit.
-
     ![Setup wizard: CAN channels](../images/getting-started/setup-wizard-04-can-channels.png){ width="360" }
 
 5. **Review and finish**: check the settings before they are saved. The
