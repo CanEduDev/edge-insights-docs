@@ -53,9 +53,6 @@ new entry opens, so you can set its bus settings and bring it up.
 
 ![Add bus dialog](../images/portal/settings/add-bus.png){ width="500" }
 
-On a device with a bus limit, e.g. a GQA HELIX device with two buses,
-**Add bus** is disabled at the limit. Remove a bus to add another.
-
 ### Read-only while a bus records
 
 While a bus records, its bus settings, DBC file, J1939 Mode, baseline, and
