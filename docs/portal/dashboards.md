@@ -212,6 +212,8 @@ Select the bus above the search to see its signals. When a bus has no
 signals, the list says why, e.g. that the bus has no DBC file. In that case
 **Open its settings** opens the settings of the bus.
 
+![Signal Explorer: a bus without a DBC file](../images/portal/dashboards/signal-explorer-no-dbc.png){ width="600" }
+
 Below each graph, a table lists every signal in it with its bus, CAN ID,
 sample count, minimum, maximum, mean, and last value.
 

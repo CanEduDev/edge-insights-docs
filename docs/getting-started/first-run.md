@@ -81,7 +81,7 @@ last step.
     On a device with a bus limit, e.g. a GQA HELIX device, you cannot check
     more channels than the limit.
 
-    ![Setup wizard: CAN channels](../images/getting-started/setup-wizard-04-can-interface.png)
+    ![Setup wizard: CAN channels](../images/getting-started/setup-wizard-04-can-channels.png){ width="360" }
 
 5. **Review and finish**: check the settings before they are saved. The
    table shows one row per bus, with its bitrate, DBC file, baseline, and
@@ -101,7 +101,7 @@ last step.
     lists the channels that did not come up. Select **Open Settings** to
     check them, or **Go to Home**.
 
-    ![Setup wizard: Review and finish](../images/getting-started/setup-wizard-07-review.png)
+    ![Setup wizard: Review and finish](../images/getting-started/setup-wizard-05-review.png)
 
     With demo data, this step is called **Load the demo**. Select **Load demo
     data** to import the sample log onto a virtual channel and load the

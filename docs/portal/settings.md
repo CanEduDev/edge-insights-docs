@@ -36,6 +36,8 @@ With more than one bus, two buttons appear above the list:
   connected.
 - **Bring down all** stops every bus.
 
+![Buses tab](../images/portal/settings/buses.png)
+
 ### Add a bus
 
 Select **Add bus** below the list to record another channel. The dialog
@@ -48,6 +50,8 @@ Select a channel and enter a **Bus name**. The dialog suggests a name from
 the channel, e.g. `can0`, or `Leaf v3 · Ch 0` for a Kvaser channel. Names
 must be unique, and can have at most 64 characters. Select **Add bus**. The
 new entry opens, so you can set its bus settings and bring it up.
+
+![Add bus dialog](../images/portal/settings/add-bus.png){ width="500" }
 
 On a device with a bus limit, e.g. a GQA HELIX device with two buses,
 **Add bus** is disabled at the limit. Remove a bus to add another.
