@@ -9,6 +9,10 @@ on the Windows installation page for what to do.
 
 ## CAN interface not found
 
+A missing channel fails its own bus only. The other buses keep recording.
+The settings of the bus show that the channel is not connected. See
+[Missing channel](../portal/settings.md#missing-channel).
+
 **Linux**: check which interfaces are available:
 
 ```bash
@@ -24,23 +28,22 @@ sudo ip link add dev vcan0 type vcan
 ```
 
 Kvaser channels appear in the list only when Kvaser CANlib is installed. If
-you install CANlib while Edge Insights runs, select the refresh button next
-to the interface list in [Settings](../portal/settings.md#interface).
+you install CANlib while Edge Insights runs, select **Refresh** in the
+[Add bus](../portal/settings.md#add-a-bus) dialog.
 
 **Windows**: open Kvaser Device Guide and confirm your Kvaser device
 appears there. If you just installed the Kvaser drivers, reboot your PC
 before checking again. A restart is often required before a newly
 installed device is enumerated.
 
-If the Kvaser drivers are not installed, Edge Insights starts with an empty
-interface list. Install the drivers, then select the refresh button next to
-the interface list.
+If the Kvaser drivers are not installed, Edge Insights finds no channels.
+Install the drivers, then select **Refresh** in the Add bus dialog.
 
 ## Sharing the CAN bus with other tools
 
-While capture is running, Edge Insights owns and configures the CAN
-interface: it sets the bus parameters and brings the bus on when capture
-starts, and takes it back down when capture stops.
+While a bus records, Edge Insights owns and configures its channel. It
+sets the bus parameters and brings the channel on when recording starts,
+and takes it back down when recording stops.
 
 You can run other tools alongside Edge Insights to observe the same bus,
 but they must not try to reconfigure it:
@@ -54,16 +57,17 @@ but they must not try to reconfigure it:
   effect.
 - **Linux (SocketCAN)**: other processes can open sockets on the same
   interface to read or write frames, but avoid running `ip link set` on
-  that interface while capture is running. Changing the interface state
+  that interface while the bus records. Changing the interface state
   from outside can leave it out of sync with what Edge Insights expects.
 
-If you need a tool to have exclusive control of the bus, e.g. to
-reconfigure bus parameters, stop capture first with **Bring down** in
-[Settings](../portal/settings.md#interface), then start your tool.
+If you need a tool to have exclusive control of the channel, e.g. to
+reconfigure bus parameters, stop recording on that bus first with its
+**Bring down** in [Settings](../portal/settings.md#buses), then start your
+tool. **Bring down all** stops every bus.
 
-On Kvaser, a channel that another application has open shows **Open
-elsewhere** in the portal. Edge Insights can share the channel, and its
-settings stay editable. While the other application holds the channel,
+On Kvaser, when another application has the channel of a bus open, the
+settings of the bus show a warning. Edge Insights can share the channel,
+and its settings stay editable. While the other application holds the channel,
 **Bring up** can fail, or the bus settings saved in the portal may not
 apply.
 
@@ -71,7 +75,7 @@ apply.
 
 The portal opens normally and shows current data, but any action that
 changes something, e.g. saving settings, uploading a DBC file, or
-bringing an interface up, shows a toast like "Failed to save settings. See
+bringing a bus up, shows a toast like "Failed to save settings. See
 details." Expanding the details shows:
 
 ```json

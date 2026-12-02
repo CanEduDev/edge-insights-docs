@@ -1,72 +1,114 @@
 # Settings
 
-Settings configures the CAN interface, anomaly detection, storage, and the
-license. Open it from **Settings** in the portal sidebar. The page has
-three tabs:
+Settings configures the buses, anomaly detection, storage, and the license.
+Open it from **Settings** in the portal sidebar. The page has three tabs:
 
-- **Bus**: bus settings, the DBC file, J1939 Mode, and Boot Autostart.
-- **Detection**: anomaly thresholds, baseline learning, and known CAN IDs.
+- **Buses**: one entry per bus, with its bus settings, DBC file, J1939
+  Mode, Boot Autostart, baseline, and known CAN IDs.
+- **Detection**: anomaly thresholds for all buses.
 - **Device**: storage, retention, the license, and the setup wizard.
 
-## Interface
+## Buses
 
-Select the interface at the top of the page. Edge Insights captures from one
-interface at a time. If your hardware has more than one channel, choose the
-channel to use here. The badge next to the list shows whether the interface
-is up.
+A bus is one recorded channel, with its own name, settings, DBC file and
+stored data. Edge Insights records from all buses at the same time.
 
-On Linux, the list shows SocketCAN interfaces and, when Kvaser CANlib is
-installed, Kvaser channels. Select the refresh button next to the list to
-scan for interfaces again, e.g. after you connect an adapter or install the
-Kvaser drivers or CANlib.
+The Buses tab lists each bus. Each entry shows the bus name, the channel,
+and the state: **Recording**, **Starting**, **Failed** or **Stopped**.
+Select an entry to open its settings.
 
-- **Bring up** starts capture on the selected interface. It can take up to
-  10 seconds. The button stays disabled until a nominal bitrate is set. A
-  device that joins a bus at the wrong bitrate disturbs the other devices
-  on it, so Edge Insights never brings the bus up on a guessed rate.
-- **Bring down** stops capture. Data captured just before bring-down is
-  still processed in the background, so dashboards may keep updating for a
-  short time.
+Each bus starts, stops and resets on its own. A bus that fails or stops
+does not affect the other buses.
 
-### Read-only while the interface is up
+- **Bring up** on an entry starts recording on that bus. When the entry is
+  open, it saves your changes first. The button stays disabled until a
+  nominal bitrate is set. A device that joins a bus at the wrong bitrate
+  disturbs the other devices on it, so Edge Insights never brings the bus
+  up on a guessed rate.
+- **Bring down** on an entry stops recording on that bus. Data recorded just
+  before bring-down is still processed in the background, so dashboards may
+  keep updating for a short time.
 
-While the interface is up, the Bus and Detection tabs are read-only. To
-change a setting there, select **Bring down** first. Two controls stay
-available while the interface is up: **Boot Autostart** and **Stop
-learning**. Device settings stay editable and do not interrupt recording.
+With more than one bus, two buttons appear above the list:
 
-![Bus tab while the interface is up](../images/portal/settings/bus-read-only.png)
+- **Bring up all** starts every bus that is down, with its saved settings.
+  It does not save unsaved changes. It skips a bus whose channel is not
+  connected.
+- **Bring down all** stops every bus.
+
+### Add a bus
+
+Select **Add bus** below the list to record another channel. The dialog
+lists the channels that have no bus yet. Select **Refresh** to scan for
+channels again, e.g. after you connect an adapter or install the Kvaser
+drivers or CANlib. On Linux, the list shows SocketCAN interfaces and, when
+Kvaser CANlib is installed, Kvaser channels.
+
+Select a channel and enter a **Bus name**. The dialog suggests a name from
+the channel, e.g. `can0`, or `Leaf v3 · Ch 0` for a Kvaser channel. Names
+must be unique, and can have at most 64 characters. Select **Add bus**. The
+new entry opens, so you can set its bus settings and bring it up.
+
+On a device with a bus limit, e.g. a GQA HELIX device with two buses,
+**Add bus** is disabled at the limit. Remove a bus to add another.
+
+### Read-only while a bus records
+
+While a bus records, its bus settings, DBC file, J1939 Mode, baseline, and
+known CAN IDs are read-only. To change them, select **Bring down** first.
+These stay editable while the bus records: the name, **Boot Autostart**,
+and **Stop learning**. The settings of the other buses, the Detection tab,
+and the Device tab also stay editable.
+
+![Bus entry while the bus records](../images/portal/settings/bus-read-only.png)
 
 ### Saving changes
 
 When you change a setting, a bar at the bottom of the page shows
 **Unsaved changes**. Select **Save** to apply the changes, or **Discard** to
 undo them. A change to the bus settings applies the next time you bring the
-interface up.
+bus up.
 
-When all interfaces are down, **Save** applies the changes to the interface
-selected in the list and makes it the configured interface.
+You edit one bus at a time. When you open another entry, the unsaved
+changes of the previous bus are discarded.
 
-### Missing interface
+### Missing channel
 
-If the configured interface is not connected, recording stops and the page
-shows a warning. Reconnect the interface or select another one, then select
-**Bring up**. On Linux, capture also starts again on its own if the
-interface is back within about 30 seconds.
+If the channel of a bus is not connected, recording stops on that bus only.
+The other buses keep recording. The open entry shows a warning. Reconnect
+the channel, then select **Bring up**. On Linux, recording also starts
+again on its own if the channel is back within about 30 seconds.
 
-![Configured interface not connected](../images/portal/settings/interface-missing.png)
+![Channel not connected](../images/portal/settings/interface-missing.png)
 
 ### Kvaser channel open in another application
 
-If another application, such as Kvaser CanKing, has a Kvaser channel open,
-the interface shows **Open elsewhere** and its settings stay editable. Edge
-Insights can share the channel. While the other application holds it,
+If another application, such as Kvaser CanKing, has the Kvaser channel of a
+bus open, the open entry shows a warning, and the settings stay editable.
+Edge Insights can share the channel. While the other application holds it,
 **Bring up** can fail, or the bus settings saved here may not apply. See
 [Sharing the CAN bus with other tools](../troubleshooting/index.md#sharing-the-can-bus-with-other-tools).
 
-## Bus
+### Analysis falls behind
 
-### Bus settings
+When analysis of a bus falls behind its recording, the bus shows a warning.
+Recording does not stop. Home shows **Analysis behind** in the row of the
+bus, and the open entry in Settings shows the warning. When analysis of a
+bus stops on an error, the bus shows **Analysis stopped**. The Logs page
+shows the reason.
+
+## Bus settings
+
+Each bus entry holds the settings of that bus.
+
+### Name and channel
+
+**Name** is the name of the bus. The portal shows it wherever it refers to
+the bus, and export file names start with it. Change it here, then select
+**Save**. You can change the name while the bus records. **Channel** shows
+the channel the bus records from.
+
+### Bit timing
 
 Set the **Nominal bitrate** and, for CAN FD, the **FD data bitrate**.
 
@@ -74,33 +116,38 @@ Set the **Nominal bitrate** and, for CAN FD, the **FD data bitrate**.
 is set. A sample point is part of the bit timing, so it has no effect
 without a bitrate. **Auto** lets the driver choose.
 
-**Silent mode** makes the interface receive only. It transmits nothing on
+**Silent mode** makes the channel receive only. It transmits nothing on
 the bus, not even acknowledgments (ACKs). Some CAN interfaces, such as
 virtual ones, do not support silent mode. For these interfaces the check box
-is off and dimmed, and a hint below it says that the controller does not
-support it.
+is off and dimmed, and a hint below it says why.
 
 /// note
 SocketCAN virtual interfaces have no physical bus parameters to set, so the
-settings are dimmed. The interface can still be brought up, and the bitrate
-requirement does not apply to it.
+settings are dimmed. The bus can still be brought up. The bitrate is used
+only to detect congestion.
 ///
 
-![Bus tab while the interface is down](../images/portal/settings/bus.png)
+![Bus settings while the bus is down](../images/portal/settings/bus.png)
 
 ### Decoding
 
-**DBC File** shows the DBC file in use and how many messages it defines.
-Select **Upload new** or drop a DBC file on the row to replace it. Select
-**Remove** to decode nothing. With no DBC file, drop a file on the row or
-select **browse**. A DBC file decodes raw CAN frames into named signals.
+Each bus has its own DBC file. **DBC File** shows the DBC file in use and
+how many messages it defines. Select **Upload new** or drop a DBC file on
+the row to replace it. Select **Remove** to decode nothing. With no DBC
+file, drop a file on the row or select **browse**. A DBC file decodes raw
+CAN frames into named signals. An upload or removal applies at once,
+without **Save**.
+
+If you upload a file with the same name as a DBC file that other buses use,
+the portal asks you to confirm. Replacing the file decodes the stored
+frames of those buses again.
 
 Signals wider than 64 bits are skipped when the file loads. These describe
 payloads that are reassembled from several frames, which Edge Insights does
 not currently support. The rest of the file loads normally.
 
-**J1939 Mode** matches frames by PGN (Parameter Group Number) instead of
-exact CAN ID. Turn it on for a J1939 bus. NMEA 2000 uses the same PGN
+**J1939 Mode** is set per bus. It matches frames by PGN (Parameter Group
+Number) instead of exact CAN ID. Turn it on for a J1939 bus. NMEA 2000 uses the same PGN
 addressing, so turn it on for NMEA 2000 buses too. NMEA 2000 signals sent as
 Fast Packet span several frames and are not decoded.
 
@@ -118,14 +165,14 @@ loaded, J1939 Mode still keys foreign-traffic detection by PGN.
 For a J1939 database, turn on J1939 Mode. A J1939 database defines its
 messages per PGN, so with the mode off, decoding does not work as intended.
 
-J1939 Mode applies when you select **Save**. Stored frames are then decoded
-again, which takes a few seconds.
+J1939 Mode applies when you select **Save**. The stored frames of the bus
+are then decoded again, which takes a few seconds.
 
 #### Switching J1939 Mode
 
 The same number means different things in the two modes, so known IDs
-cannot be carried across. If the known IDs list is not empty, switching
-J1939 Mode asks for confirmation first. The confirmation states which
+cannot be carried across. If the known IDs list of the bus is not empty,
+switching J1939 Mode asks for confirmation first. The confirmation states which
 configured and learned entries are cleared.
 
 Select **Switch mode** to clear them, then select **Save**. Entries that you
@@ -136,10 +183,10 @@ list unchanged.
 
 ### Boot Autostart
 
-**Boot Autostart** brings the configured interface up when Edge Insights
-starts. When it is off, the interface stays down until you select **Bring
-up**. The setting applies when you select **Save**, and you can change it
-while the interface is up.
+**Boot Autostart** brings the bus up when Edge Insights starts. Each bus
+has its own setting. When it is off, the bus stays down until you select
+**Bring up**. The setting applies when you select **Save**, and you can
+change it while the bus records.
 
 This option appears only on installs that are set up to start at boot,
 which is a choice made when Edge Insights is installed. On a desktop
@@ -149,38 +196,11 @@ hidden. See
 
 ![Boot Autostart](../images/portal/settings/boot-autostart.png)
 
-### Danger Zone
-
-Clear all recorded data for an interface: raw frames, decoded signals, and
-analysis results. Select the interface and **Clear bus data**, then confirm.
-This cannot be undone.
-
-![Danger Zone](../images/portal/settings/danger-zone.png)
-
-![Danger Zone confirmation](../images/portal/settings/danger-zone-confirm.png)
-
-## Detection
-
-### Anomaly thresholds
-
-- **Error frame window (ms)**: the window over which error frames are
-  counted.
-- **Error rate threshold (frames)**: more error frames than this in one
-  window fire a Bus Error anomaly. 0 means that any error frame is an
-  anomaly.
-- **Congestion threshold (%)**: bus load above this fires a Congestion
-  anomaly.
-
-**Advanced: Analyzer Timing** holds the analyzer's polling, aggregation, and
-flush intervals. The defaults suit most buses. Hover over the info icon next
-to a field for a description.
-
-![Anomaly thresholds](../images/portal/settings/thresholds.png)
-
 ### Baseline
 
-Baseline learning establishes what normal bus traffic looks like, so later
-traffic can be compared against it. The learn phase records the timing of
+Each bus learns its own baseline. Baseline learning establishes what
+normal bus traffic looks like, so later traffic can be compared against
+it. The learn phase records the timing of
 each CAN ID and the IDs that are present. When it ends, Edge Insights
 freezes the baseline and detects anomalies against it.
 
@@ -192,15 +212,15 @@ freezes the baseline and detects anomalies against it.
 - **Stop learning**: ends the learn phase early and freezes the baseline
   from what was learned so far. While learning runs, select **Stop
   learning** before you turn baseline learning off. Stop learning works
-  while the interface is up.
+  while the bus records.
 - **Restart baseline learning**: discards the current baseline and starts
   over.
 
 The badge next to the title shows the phase, and how much of the learn
 phase remains.
 
-Learning counts only recorded time. While the interface is down, the learn
-phase waits. Learning ends on its own when the bus goes quiet after the
+Learning counts only recorded time. While the bus is down, the learn phase
+waits. Learning ends on its own when the bus goes quiet after the
 learn duration. A log imported with its original timestamps that is
 shorter than the learn duration is learned in full when the import ends.
 
@@ -208,8 +228,9 @@ shorter than the learn duration is learned in full when the import ends.
 
 ### Known CAN IDs and Known PGNs
 
-CAN IDs that are not in the DBC file, not learned into the baseline, and
-not in this list are flagged as foreign traffic. Add an ID to stop it being
+Each bus has its own list. CAN IDs that are not in the DBC file of the bus,
+not learned into its baseline, and not in this list are flagged as foreign
+traffic. Add an ID to stop it being
 flagged.
 
 Below the input, the list shows three groups:
@@ -236,18 +257,73 @@ because each one sends the message with a different CAN ID.
 
 ![Known PGNs](../images/portal/settings/known-pgns.png)
 
+### Delete data
+
+The **Delete data** card holds two actions for this bus only. Both delete
+recorded data permanently and cannot be undone. Both are disabled while
+the bus records. Select **Bring down** first.
+
+- **Clear bus data** deletes the recorded frames, decoded signals and
+  analysis results of the bus, including its baseline. The bus and its
+  settings stay. Select **Yes, clear data** to confirm.
+- **Remove bus** removes the bus and deletes its recorded frames, decoded
+  signals and analysis results. Select **Yes, remove** to confirm.
+
+The other buses are not affected.
+
+![Delete data](../images/portal/settings/danger-zone.png)
+
+![Delete data confirmation](../images/portal/settings/danger-zone-confirm.png)
+
+## Detection
+
+The Detection tab applies to all buses.
+
+### Anomaly thresholds
+
+- **Error frame window (ms)**: the window over which error frames are
+  counted.
+- **Error rate threshold (frames)**: more error frames than this in one
+  window fire a Bus Error anomaly. 0 means that any error frame is an
+  anomaly.
+- **Congestion threshold (%)**: bus load above this fires a Congestion
+  anomaly.
+
+**Advanced: Analyzer Timing** holds the analyzer's polling, aggregation, and
+flush intervals. The defaults suit most buses. Hover over the info icon next
+to a field for a description.
+
+![Anomaly thresholds](../images/portal/settings/thresholds.png)
+
 ## Device
 
 ### Storage and retention
 
 The storage bar shows the space that Edge Insights uses, the rest of the
-disk, and the free space. The disk is shared by all interfaces.
+system, and the free space. The disk is shared by all buses.
 
-Set a storage limit for **Raw CAN frames** and **Decoded signals**. At the
-limit, the oldest data is deleted first. **Est. Logging Duration** estimates
-how long the raw-frame limit lasts. It uses the traffic measured on your
-bus in the last hour. With no recent traffic, it assumes 40% bus load at
-250 kbit/s.
+Set a storage limit in GB for **Raw CAN frames** and **Decoded signals**. At
+the limit, the oldest data is deleted first. **Est. Logging Duration**
+estimates how long the raw-frame limit lasts. It uses the traffic measured
+on the bus in the last hour. With no recent traffic, it assumes 40% bus
+load at 250 kbit/s.
+
+#### Storage per bus
+
+Storage is split between the buses. Set each bus's **Share** in the
+**Storage per bus** table. Each bus gets its share of both limits. A bus
+with share 2 gets twice the space of a bus with share 1. The table shows
+the space each bus uses and its part of each limit. With more than one bus,
+it also shows the estimated logging duration of each bus. Each bus entry on
+the Buses tab shows the storage of that bus.
+
+When a change makes a bus's storage smaller than its stored data, the
+portal asks you to confirm that the oldest data of that bus is deleted.
+This can happen when you change a limit or a share, or when you add a bus.
+Select **Delete and continue**, or **Cancel** to keep the data and the old
+settings.
+
+#### Retention
 
 **Retention hours** deletes data older than the set age. 0 keeps data until
 a storage limit is reached. **Cleanup interval** sets how often old data is

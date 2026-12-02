@@ -8,7 +8,7 @@ sidebar.
 - **Bus Health**: what is wrong? Anomalies, errors, foreign IDs, and
   congestion, with drill-down.
 - **Signal Explorer**: decoded signal values and statistics. Needs a DBC
-  file loaded on the interface, see [Settings](settings.md#decoding).
+  file on the bus, see [Settings](settings.md#decoding).
 
 Every panel has an info icon next to its title. Hover over it for a
 description of what the panel shows.
@@ -22,12 +22,13 @@ The controls at the top of each dashboard apply to all its panels:
 - **Zoom out**: the magnifier button next to the time range doubles the
   range.
 - **Drag to zoom**: drag across a chart to zoom into that time range.
-- **Filters**: e.g. **CAN Interface**, **Anomaly Type**, and **CAN ID**,
-  depending on the dashboard.
+- **Filters**: e.g. **Bus**, **Anomaly Type**, and **CAN ID**, depending
+  on the dashboard. The **Bus** filter shows one bus, several buses, or all
+  buses. All buses is the default.
 - **Refresh**: loads new data now. The list next to it sets how often the
   dashboard refreshes on its own, or turns auto-refresh off.
 - **Export**: opens [Export Log](export-log.md#export-from-a-dashboard) with
-  the interface and time range of the dashboard.
+  the bus and time range of the dashboard.
 
 A panel with no data in the time range offers **Zoom to data** when newer or
 older data exists. It shows the 15 minutes up to the newest data.
@@ -39,15 +40,18 @@ The expand button shows the panel at full size.
 ## Bus Overview
 
 - **At a glance**: frames in range, active CAN IDs in range, bus
-  utilization, and anomalies in range.
-- **Bus utilization** and **CAN frame rate by ID**: bus load over time, and
-  the frame rate of each CAN ID.
-- **All CAN IDs timing summary**: one row per CAN ID and interface, with
-  its class, confidence, sample count, average interval, jitter, and
-  anomaly count. The same CAN ID seen on two interfaces is listed and
-  classified separately for each one.
-- **Classification distribution**: the share of periodic, aperiodic, and
-  burst CAN IDs.
+  utilization of the bus with the highest load, and anomalies in range.
+- **Bus utilization**: bus load over time, with one line per bus.
+- **Top messages by frame rate**: the 10 CAN IDs with the most frames on
+  each bus, as bars. Each bar shows the frame rate of the ID and its share
+  of the frames of the bus. One more bar sums all other IDs of the bus.
+- **CAN ID timing summary**: one row per bus and CAN ID, with its class,
+  confidence, sample count, average interval, jitter, and anomaly count.
+  The same CAN ID seen on two buses is listed and classified separately for
+  each one. The table lists the 500 CAN IDs with the most samples in the
+  time range.
+- **Classification by bus**: one pie chart per bus, with the share of
+  periodic, burst, and aperiodic CAN IDs.
 
 ![Bus Overview dashboard](../images/portal/dashboards/bus-overview.png)
 
@@ -60,9 +64,9 @@ The expand button shows the panel at full size.
 - **Anomaly timeline**: anomalies over time, split by type: timing,
   congestion, foreign ID, and bus error.
 - **Anomaly list**: every anomaly in range, with timestamp, type, CAN ID,
-  interface, a summary, and a count. Timing anomalies show as **Late**,
-  **Early**, or **Gap** rows. Filter by CAN interface, anomaly type, or CAN
-  ID with the controls at the top.
+  bus, a summary, and a count. Timing anomalies show as **Late**,
+  **Early**, or **Gap** rows. Filter by bus, anomaly type, or CAN ID with
+  the controls at the top. Each CAN ID in the CAN ID filter shows its bus.
 
 ![Bus Health dashboard](../images/portal/dashboards/bus-health.png)
 
@@ -74,13 +78,13 @@ the row.
 
 | Type | Opens | Filtered to |
 | ---- | ----- | ----------- |
-| Late, Early, Gap | Timing Anomaly Deep Dive | The CAN ID in the row |
-| Congestion | Congestion Deep Dive | The interface |
-| Foreign ID | Foreign ID Deep Dive | The interface |
-| Bus Error | CAN Errors Deep Dive | The interface |
+| Late, Early, Gap | Timing Anomaly Deep Dive | The bus and the CAN ID in the row |
+| Congestion | Congestion Deep Dive | The bus in the row |
+| Foreign ID | Foreign ID Deep Dive | The bus in the row |
+| Bus Error | CAN Errors Deep Dive | The bus in the row |
 
 Only a timing anomaly belongs to a single CAN ID. The other three
-describe the state of the bus, so they open filtered to the interface.
+describe the state of the bus, so they open filtered to the bus only.
 Every deep dive opens on a time range around the event, with about 30
 seconds of context on each side. Change it with the time range control. The
 back arrow next to the title, or the browser's Back button, returns to Bus
@@ -160,7 +164,7 @@ steady talker and a one-time appearance look different at a glance. The
 **Event details** table lists every event with its frame count and the
 timestamp the ID was first seen.
 
-The drill-down opens with every foreign ID on the interface selected.
+The drill-down opens with every foreign ID on the bus selected.
 Narrow it with the **CAN ID** filter at the top when one ID is of
 interest.
 
@@ -198,18 +202,25 @@ threshold, each with its own class breakdown.
 
 ## Signal Explorer
 
-Signal Explorer plots decoded signals. **Available IDs** and **Available
-signals** count what was decoded in the time range.
+Signal Explorer plots decoded signals of every bus. **Available IDs**
+counts the CAN IDs with decoded signals in the time range, per bus.
+**Available signals** counts the decoded signals in the time range, on
+every bus.
 
 Select **Add graph** to add a graph, then pick one or more signals for it.
-Below each graph, a table lists every signal in it with its CAN
-ID, sample count, minimum, maximum, mean, and last value.
+Select the bus above the search to see its signals. When a bus has no
+signals, the list says why, e.g. that the bus has no DBC file. In that case
+**Open its settings** opens the settings of the bus.
+
+Below each graph, a table lists every signal in it with its bus, CAN ID,
+sample count, minimum, maximum, mean, and last value.
 
 Each graph has buttons in its top-right corner to show the data as a table,
 move the graph by dragging, edit its signals, remove it, and show it at
 full size.
 
-Signal Explorer draws every decoded sample, so a long time range can take a
-moment to load.
+Over a wide time range, each point on a graph averages the samples it
+covers. A light band around the line shows their lowest and highest
+value.
 
 ![Signal Explorer dashboard](../images/portal/dashboards/signal-explorer.png)

@@ -15,28 +15,31 @@ another machine on the network.
 ## Home
 
 Home is the starting point. The header shows the name of the machine, the
-Edge Insights version, and how many services are running. Below it, Home
-shows:
+Edge Insights version, and whether all services run. The Logs page lists
+each service. Below the header, Home shows:
 
 - **Warnings**: a license that is not activated, has expired, or has a key
   that is not valid, with an **Activate** button that opens the Device tab
-  in Settings. Home also warns when an interface had anomalies in the last
-  24 hours, with a link to Bus Health.
-- **Last Frame**: when the last CAN frame arrived, and on which interface.
-- **Anomalies (24h)**: anomalies in the last 24 hours, and how many CAN IDs
-  they affect.
+  in Settings. Home also warns when a bus had anomalies in the last 24
+  hours, with a link to Bus Health.
+- **Last Frame**: when the last CAN frame arrived, and on which bus.
+- **Anomalies (24h)**: anomalies on all buses in the last 24 hours, and how
+  many CAN IDs they affect.
 - **On disk**: the space that the stored data takes, and the free space on
   the disk.
 - **License**: the license status and the days left.
-- **CAN Interfaces**: each interface with its status, bus settings, DBC
-  file, baseline phase, and a 24-hour anomaly count. The status is **Up**,
-  **Down**, or **Open elsewhere** for a Kvaser channel that another
-  application has open. **Dashboard** opens Bus Overview for an interface
-  that has data, and **Configure** opens its settings.
-- **Recent Anomalies**: the newest anomalies. Select the arrow on a row to
-  investigate it in Bus Health.
-- **Device**: the state of each service, and the disk use. **Logs** opens
-  the service logs.
+- **Buses**: a table with one row per bus. It shows the bus name and
+  channel, the state, the bus load, the error frames and anomalies in the
+  last 24 hours, the baseline phase, and the DBC file. The state is
+  **Recording**, **Starting**, **Failed** or **Stopped**. Extra badges show
+  when the channel is not connected, or when analysis of the bus falls
+  behind or stops. The chart button opens Bus Overview for the bus, and the
+  gear button opens its settings.
+- **Recent Anomalies**: the newest anomalies on all buses, with the bus of
+  each. Select the arrow on a row to investigate it in Bus Health.
+
+The portal shows the bus name wherever it refers to a bus, e.g. on Home,
+in Settings, in the dashboards, and on the Logs page.
 
 ![Portal Home page](../images/portal/home/home.png)
 

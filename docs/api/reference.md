@@ -5,14 +5,14 @@ This page documents each `/api/v0` endpoint in turn. See the
 model, the timestamp format, and the shared streaming and retention behavior
 of the download endpoints.
 
-## GET /api/v0/logs/interfaces { #logs-interfaces }
+## GET /api/v0/logs/buses { #logs-buses }
 
-List the interfaces the unit knows about. Every other endpoint on this page
-needs an `interface` value, so this is where a script starts.
+List the buses the unit knows about. A bus is one recording: a channel with
+its own settings, DBC file and stored data. Every other endpoint on this
+page needs a `bus` value, so this is where a script starts.
 
-The list covers interfaces with stored data and interfaces attached to the
-unit right now. A unit that has recorded nothing still reports the interfaces
-it can record from.
+The list covers every configured bus and every bus with stored data. A
+configured bus that has recorded nothing is also listed.
 
 This endpoint takes no query parameters.
 
@@ -21,15 +21,17 @@ This endpoint takes no query parameters.
 ```json
 [
   {
-    "interface": "can0",
-    "entry": "can0",
+    "bus": "b1a2b3c4d",
+    "name": "Powertrain",
+    "channel": "can0",
     "state": "online",
     "raw": true,
     "decoded": true
   },
   {
-    "interface": "Kvaser USBcan Pro 5xHS [SN 10822] (channel 0)",
-    "entry": "Kvaser_USBcan_Pro_5xHS_SN_10822_channel_0",
+    "bus": "b5e6f7a8b",
+    "name": "Chassis",
+    "channel": "Kvaser USBcan Pro 5xHS [SN 10822] (channel 0)",
     "state": "disconnected",
     "raw": true,
     "decoded": false
@@ -37,44 +39,45 @@ This endpoint takes no query parameters.
 ]
 ```
 
-- `interface`: the name the unit shows. Pass this value as the `interface`
-  query parameter on the other endpoints.
-- `entry`: the sanitized storage key. It is the first part of export file
-  names, and the interface name that appears inside candump lines. This value
-  works as `interface` too.
-- `state`: whether the interface is attached to the unit right now. See
-  [Interface state](#interface-state).
-- `raw`: whether [`logs/raw`](#logs-raw) has data for this interface.
-- `decoded`: whether [`logs/decoded`](#logs-decoded) has data for this
-  interface. This is `false` for every interface when no DBC file is
-  configured.
+- `bus`: the bus ID, `b` followed by 8 lowercase hex digits. Pass this value
+  as the `bus` query parameter on the other endpoints. It does not change
+  when you change the bus settings.
+- `name`: the name of the bus in the portal. Export file names start with
+  it. It is empty for a bus that holds data but is no longer configured.
+- `channel`: the channel the bus records from, as the unit shows it. It is
+  empty for a bus that holds data but is no longer configured.
+- `state`: whether the channel of the bus is attached to the unit right now.
+  See [Bus state](#bus-state).
+- `raw`: whether [`logs/raw`](#logs-raw) has data for this bus.
+- `decoded`: whether [`logs/decoded`](#logs-decoded) has data for this bus.
+  This is always `false` for a bus without a DBC file.
 
 `raw` and `decoded` describe stored data, and `state` describes hardware. The
-two are independent. An `online` interface can hold no data yet, and a
-`disconnected` one is listed because it still holds data. When both `raw` and
-`decoded` are `false`, downloading that interface returns
-`404 unknown_interface`.
+two are independent. An `online` bus can hold no data yet, and a
+`disconnected` bus can still hold data.
 
-The list is sorted by `entry`. A unit with no stored data and no attached
-interfaces returns `200` with an empty array. Unreachable storage returns
-`503`, so an empty array always means "nothing there", never "could not
-check".
+Downloads work for configured buses only. A download from a bus that is no
+longer configured returns `404 unknown_bus`.
 
-### Interface state { #interface-state }
+The list is sorted by `bus`. A unit with no buses and no stored data returns
+`200` with an empty array. Unreachable storage returns `503`, so an empty
+array always means "nothing there", never "could not check".
+
+### Bus state { #bus-state }
 
 | Value | Meaning |
 | --- | --- |
-| `online` | Attached and bus-on. Recording can be running. |
-| `offline` | Attached but bus-off. Bring the interface up before it records. |
-| `disconnected` | Not attached, but data is stored under this name. The hardware was unplugged, or the data was imported. The stored data is still downloadable. |
-| `unknown` | The unit could not query its CAN backend, usually a missing or broken driver, so it cannot tell whether the interface is attached. |
+| `online` | The channel is attached and bus-on. Recording can be running. |
+| `offline` | The channel is attached but bus-off. Bring the bus up before it records. |
+| `disconnected` | The channel is not attached, e.g. the hardware was unplugged, or the bus holds only imported data. The stored data is still downloadable. |
+| `unknown` | The unit could not query its CAN backend, usually a missing or broken driver, so it cannot tell whether the channel is attached. |
 
-The list carries no timestamps. To find the stored time range of one
-interface, call [`raw/estimate`](#logs-estimate) without `from` and `to`, then
-read `first_record_us`.
+The list carries no timestamps. To find the stored time range of one bus,
+call [`raw/estimate`](#logs-estimate) without `from` and `to`, then read
+`first_record_us`.
 
 ```bash
-curl -fs 'http://localhost:36300/api/v0/logs/interfaces'
+curl -fs 'http://localhost:36300/api/v0/logs/buses'
 ```
 
 ### Errors
@@ -92,7 +95,7 @@ stream, or transcoded to candump text or an ASAM MF4 file.
 
 | Parameter | Required | Meaning |
 | --- | --- | --- |
-| `interface` | Yes | Interface name as the unit shows it. SocketCAN names such as `can0` and full Kvaser descriptions both work. The server normalizes them. |
+| `bus` | Yes | Bus ID from [`logs/buses`](#logs-buses), e.g. `b1a2b3c4d`. |
 | `from` | No | Microsecond Unix timestamp. Exclusive lower bound on record timestamps. This is also the resume handle. |
 | `to` | No | Microsecond Unix timestamp. Exclusive upper bound. Defaults to now. |
 | `format` | No | Omit for the binary stream. Use `log` for candump text, `log.zip` for candump text inside a zip archive, or `mf4` for an ASAM MF4 file. See [Output formats](#output-formats). |
@@ -104,13 +107,12 @@ The response is `200` with chunked transfer encoding. See
 and retention behavior.
 
 ```bash
-# Everything recorded for can0, as the binary stream:
-curl -fO 'http://localhost:36300/api/v0/logs/raw?interface=can0'
-
-# A Kvaser interface. URL-encode the description:
-curl -f -o kvaser.zst \
-  'http://localhost:36300/api/v0/logs/raw?interface=Kvaser%20USBcan%20Pro%205xHS%20%5BSN%2010822%5D%20(channel%200)'
+# Everything recorded on one bus, as the binary stream:
+curl -fO 'http://localhost:36300/api/v0/logs/raw?bus=b1a2b3c4d'
 ```
+
+The download file name starts with the bus name, e.g.
+`Powertrain-raw.zst`.
 
 ### Output formats
 
@@ -121,7 +123,7 @@ records concatenated as a sequence of zstd frames. Standard zstd tooling
 decompresses the whole stream in one pass:
 
 ```bash
-zstd -d kvaser.zst -o kvaser.bin
+zstd -d Powertrain-raw.zst -o powertrain.bin
 ```
 
 This is the most compact format. It is best when you record often and want
@@ -142,14 +144,14 @@ binary form, so the body is compressed on the wire based on your
 `curl --compressed` decompress it for you.
 
 ```bash
-# One hour of can0 as a plain candump log, compressed on the wire:
-curl -f --compressed -o can0.log \
-  'http://localhost:36300/api/v0/logs/raw?interface=can0&format=log&from=1752700000000000&to=1752703600000000'
+# One hour of one bus as a plain candump log, compressed on the wire:
+curl -f --compressed -o powertrain.log \
+  'http://localhost:36300/api/v0/logs/raw?bus=b1a2b3c4d&format=log&from=1752700000000000&to=1752703600000000'
 ```
 
-The interface name inside each line is a sanitized key. Kvaser descriptions
-contain spaces, and the candump line format is separated by spaces, so the
-description is not used verbatim.
+The interface name inside each line is the channel of the bus as a
+sanitized key. Kvaser descriptions contain spaces, and the candump line
+format is separated by spaces, so the description is not used verbatim.
 
 **candump text in a zip (`format=log.zip`).** The same candump text, stored
 as the single entry of a zip archive (`Content-Type: application/zip`, no
@@ -167,9 +169,9 @@ Vector and Kvaser tools, and the unit's importer read it. The file holds raw
 CAN frames, not decoded signal values.
 
 ```bash
-# One hour of can0 as an MF4 file:
-curl -f -o can0.mf4 \
-  'http://localhost:36300/api/v0/logs/raw?interface=can0&format=mf4&from=1752700000000000&to=1752703600000000'
+# One hour of one bus as an MF4 file:
+curl -f -o powertrain.mf4 \
+  'http://localhost:36300/api/v0/logs/raw?bus=b1a2b3c4d&format=mf4&from=1752700000000000&to=1752703600000000'
 ```
 
 **The transcoding queue.** Transcoding uses one CPU core for the duration
@@ -186,24 +188,23 @@ poll [`GET /api/v0/logs/export/status?id=<token>`](#export-status).
 
 | Status | Error code | Meaning |
 | --- | --- | --- |
-| `400` | `invalid_request` | Missing `interface`, non-numeric `from` or `to`, `from` greater than `to`, or a duplicated query parameter. `from` equal to `to` is a valid empty range and returns `200` with an empty body. |
-| `404` | `no_data` | Nothing has ever been recorded on this unit. |
-| `404` | `unknown_interface` | No data has been recorded for that interface. This is the usual "nothing yet" answer. |
+| `400` | `invalid_request` | Missing or malformed `bus`, non-numeric `from` or `to`, `from` greater than `to`, or a duplicated query parameter. `from` equal to `to` is a valid empty range and returns `200` with an empty body. |
+| `404` | `unknown_bus` | No bus with that ID is configured. |
+| `404` | `no_data` | Nothing has been recorded on the bus yet. This is the usual "nothing yet" answer. |
 | `413` | `export_too_large` | Transcoded formats only. The estimated output is larger than the unit's configured limit. Download in parts. |
 | `429` | `export_queue_full` | Transcoded formats only. A transcoded export is already running and the wait queue is full. Retry later. |
 | `503` | `unavailable` | The storage backend is unreachable. |
 
 ## GET /api/v0/logs/decoded { #logs-decoded }
 
-Download DBC-decoded signals over a time range, as a binary stream. This
-requires a DBC file to be configured in the portal; without one there are no
-decoded signals to return.
+Download DBC-decoded signals over a time range, as a binary stream. The bus
+must have a DBC file. Without one there are no decoded signals to return.
 
 ### Query parameters
 
 | Parameter | Required | Meaning |
 | --- | --- | --- |
-| `interface` | Yes | Interface name as the unit shows it. SocketCAN names such as `can0` and full Kvaser descriptions both work. The server normalizes them. |
+| `bus` | Yes | Bus ID from [`logs/buses`](#logs-buses), e.g. `b1a2b3c4d`. |
 | `from` | No | Microsecond Unix timestamp. Exclusive lower bound on record timestamps. This is also the resume handle. |
 | `to` | No | Microsecond Unix timestamp. Exclusive upper bound. Defaults to now. |
 
@@ -214,31 +215,31 @@ binary frames yourself.
 
 ```bash
 curl -f -o decoded.zst \
-  'http://localhost:36300/api/v0/logs/decoded?interface=can0&from=1752700000000000&to=1752703600000000'
+  'http://localhost:36300/api/v0/logs/decoded?bus=b1a2b3c4d&from=1752700000000000&to=1752703600000000'
 ```
 
 ### Errors
 
 | Status | Error code | Meaning |
 | --- | --- | --- |
-| `400` | `invalid_request` | Missing `interface`, non-numeric `from` or `to`, `from` greater than `to`, or a duplicated query parameter. `from` equal to `to` is a valid empty range and returns `200` with an empty body. |
-| `409` | `no_dbc_configured` | No DBC file is configured, so decoded data cannot exist. Upload a DBC in the portal first. |
-| `404` | `no_decoded_data` | A DBC is configured, but no decoded data exists yet. |
-| `404` | `unknown_interface` | No data has been recorded for that interface. |
+| `400` | `invalid_request` | Missing or malformed `bus`, non-numeric `from` or `to`, `from` greater than `to`, or a duplicated query parameter. `from` equal to `to` is a valid empty range and returns `200` with an empty body. |
+| `404` | `unknown_bus` | No bus with that ID is configured. |
+| `409` | `no_dbc_configured` | The bus has no DBC file, so decoded data cannot exist. Select a DBC file for the bus in the portal first. |
+| `404` | `no_decoded_data` | The bus has a DBC file, but no decoded data exists yet. |
 | `503` | `unavailable` | The storage backend is unreachable. |
 
 ## GET /api/v0/logs/raw/estimate { #logs-estimate }
 
 Estimate the size of a raw export and, optionally, compute part boundaries
 for slicing a large range. It answers from record metadata only, without
-reading frame payloads, so it is cheap to call — for example, on every change
-of a time-range picker.
+reading frame payloads, so it is cheap to call, e.g. on every change of a
+time-range picker.
 
 ### Query parameters
 
 | Parameter | Required | Meaning |
 | --- | --- | --- |
-| `interface` | Yes | Interface name, same as [`logs/raw`](#logs-raw). |
+| `bus` | Yes | Bus ID, same as [`logs/raw`](#logs-raw). |
 | `from` | No | Microsecond Unix timestamp, exclusive lower bound. |
 | `to` | No | Microsecond Unix timestamp, exclusive upper bound. Defaults to now. |
 | `format` | No | The output format to estimate for: `log`, `log.zip`, or `mf4`. Defaults to `log`. |
@@ -248,7 +249,7 @@ of a time-range picker.
 
 ```json
 {
-  "entry": "can0", "first_record_us": 1752700000000000,
+  "entry": "Powertrain", "first_record_us": 1752700000000000,
   "frames": 6100000,
   "stored_bytes": 36000000, "uncompressed_bytes": 146000000,
   "estimated_output_bytes": 322000000,
@@ -260,10 +261,9 @@ of a time-range picker.
 `first_record_us` is the timestamp of the first record in the range. It is
 `null` when the range holds nothing, so check it before you start a download.
 Call the endpoint without `from` and `to` to find the oldest data the unit
-still holds for that interface.
+still holds for that bus.
 
-`entry` is the sanitized storage key, the same value
-[`logs/interfaces`](#logs-interfaces) returns.
+`entry` is the bus name as it appears at the start of export file names.
 
 `estimated_output_bytes` is the size to show a user before they start a
 download. `max_file_bytes` is the unit's configured per-file limit (default
@@ -291,8 +291,8 @@ Slices are exact and leave no gaps.
 
 ### Errors
 
-Returns `400 invalid_request`, `404 unknown_interface`, or `503 unavailable`,
-with the same meanings as [`logs/raw`](#logs-raw).
+Returns `400 invalid_request`, `404 unknown_bus`, `404 no_data`, or
+`503 unavailable`, with the same meanings as [`logs/raw`](#logs-raw).
 
 ## GET /api/v0/logs/export/status { #export-status }
 
@@ -318,9 +318,10 @@ how many are waiting behind it.
 
 With `id=<token>`, the response also follows that specific export:
 
-- `id_state` — one of `"queued"`, `"active"`, `"done"` (kept for the most
-  recent exports), or `"unknown"` (the download never reached the server).
-  `"done"` means the stream ended; it cannot tell a finished download apart
-  from a client that disconnected partway through.
-- `id_filename` — the file name the export is served under, once it starts
+- `id_state`: one of `"queued"`, `"active"`, `"done"` or `"unknown"`.
+  `"done"` is kept for the most recent exports only. `"unknown"` means the
+  download never reached the server. `"done"` means the stream ended. It
+  cannot tell a finished download apart from a client that disconnected
+  partway through.
+- `id_filename`: the file name the export is served under, once it starts
   streaming.

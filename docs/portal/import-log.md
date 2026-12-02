@@ -25,48 +25,62 @@ page. The demo data is a short CanEduDev Rover sample with its own DBC file.
 
 ## Target
 
-Choose the **Interface** to import into, its **Nominal bitrate**, and the
+Choose the **Channel** to import into, its **Nominal bitrate**, and the
 **FD data bitrate** for a CAN FD log. Congestion detection uses the bitrate.
+
+Import Log imports into the bus of the selected channel. The list shows the
+bus name next to each channel that has a bus. When you select such a
+channel, the form fills in the DBC file, J1939 Mode and bitrates of its
+bus.
+
+If the channel has no bus, the import creates one. The new bus gets a name
+from the channel, e.g. `can0`, and the bitrates of the import. Change the
+name and the other settings later in [Settings](settings.md). If the new
+bus makes the storage of another bus smaller than its stored data, the
+portal asks you to confirm that the oldest data is deleted. On a device
+with a bus limit, e.g. a GQA HELIX device with two buses, an import that
+needs a new bus is refused at the limit.
 
 ## Options
 
 - **Timestamps**: **Keep original** keeps the recorded times, to recreate a
   past session. **Shift to current time** moves every frame so that the last
   one lands at the current time. This is useful for demos.
-- **DBC**: import with **No DBC**, keep the interface's current DBC file,
+- **DBC**: import with **No DBC**, keep the current DBC file of the bus,
   or select **Upload new** to replace it. Then drop a DBC file on the form,
   or select **browse**. The largest DBC file you can upload is 10 MB. Demo
   data always uses its bundled DBC file.
 - **J1939 Mode**: turn it on if the log came from a J1939 bus. The setting
   applies with or without a DBC file. Demo data is classic CAN, so the
   option is off for it.
-- **Clear existing data for this interface first**: recommended, so that
+- **Clear existing data of this channel first**: recommended, so that
   results are not mixed with earlier data.
 
 ## Logs with more than one bus
 
 A log can hold frames from more than one bus. An import takes one bus.
 When you select **Start import** for such a log, a **Choose a bus** dialog
-lists the buses with the frame count of each. The bus with the most frames
-is selected. Select a bus, then select **Import**.
+lists the buses of the log with the frame count of each. The bus with the
+most frames is selected. Select a bus, then select **Import**. The frames
+of that bus are imported into the bus of the selected channel.
 
 ## Restrictions
 
-An import is refused while the configured interface is recording. The page
-then shows a warning with a **Bring down** button, so you can stop capture
-first.
+An import is refused while the bus of the selected channel records. The
+page then shows a warning with a **Bring down** button, so you can stop
+recording on that bus first. The other buses keep recording.
 
 An import that keeps existing data analyzes only the part of the log that
-is newer than the data already analyzed for the interface. If part or all
+is newer than the data already analyzed for the bus. If part or all
 of the log is older, the result says so. That part is stored but not
 analyzed. To analyze it, import the log again with **Clear existing data
-for this interface first** selected.
+of this channel first** selected.
 
 ## Result
 
 When the import finishes, the page shows how many frames were imported and
-how long it took. Select **View dashboards** to open Bus Overview for the
-interface.
+how long it took, and the bus it went into. Select **View dashboards** to
+open Bus Overview for that bus.
 
 If the importer skipped entries that it could not read, the page shows how
 many. They are not in the imported data.

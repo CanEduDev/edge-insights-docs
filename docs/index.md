@@ -5,13 +5,14 @@ and detects timing, congestion, and error anomalies. Results are shown in
 the dashboards of a local web portal. All data stays on the device;
 no cloud connection is required.
 
+Edge Insights can record from more than one CAN channel at the same time.
+Each recorded channel is a bus, with its own name, settings, DBC file and
+stored data.
+
 Edge Insights runs on Windows PCs, Linux PCs, and embedded Linux devices,
 on x86_64 and arm64.
 
 ## Requirements
-
-Edge Insights captures from one CAN interface at a time, even on hardware
-with multiple channels.
 
 **Windows**: a Kvaser CAN interface, or a Kvaser virtual channel if you
 just want to try Edge Insights without hardware attached. If the Kvaser
@@ -35,8 +36,8 @@ Edge Insights requires that ports 36300 and 36302 are available and unbound.
 
 ## Getting started
 
-- [Get Edge Insights](getting-started/get-edge-insights.md): order the
-  free beta license and download the software
+- [Get Edge Insights](getting-started/get-edge-insights.md): order a
+  license and download the software
 - [Install on Windows](getting-started/installation-windows.md)
 - [Install on a Linux desktop](getting-started/installation-linux.md)
 - [Install on an embedded device](getting-started/installation-embedded.md)
