@@ -62,5 +62,3 @@ icons, so wide panels fit without sideways scrolling. Select the menu
 button at the top to open it.
 
 ![Portal sidebar](../images/portal/home/sidebar.png){ width="260" }
-
-Times in the portal use the 24-hour clock.
