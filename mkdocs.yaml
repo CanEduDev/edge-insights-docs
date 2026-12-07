@@ -106,6 +106,7 @@ nav:
           - getting-started/installation-windows.md
           - getting-started/installation-linux.md
           - getting-started/installation-embedded.md
+          - getting-started/kvaser-edge.md
           - getting-started/first-run.md
   - Portal Guide:
       - portal/index.md

@@ -24,10 +24,9 @@ network, see
 
 ## Install
 
-1. Download `edge-insights-<version>-linux-x86_64.deb` from the
-   [Software Download](https://www.canedudev.com/my-account/software-downloads/)
-   page of your canedudev.com account. If you do not have an account yet,
-   see [Getting Edge Insights](get-edge-insights.md).
+1. Download `edge-insights-<version>-linux-x86_64.deb` from the link in
+   the email you got with the software. If you do not have it yet, see
+   [Getting Edge Insights](get-edge-insights.md).
 
 2. Install it with `apt`:
 
@@ -59,8 +58,8 @@ Continue with [First run](first-run.md).
 ## Upgrade
 
 Download the newer `.deb` from
-[Software Download](https://www.canedudev.com/my-account/software-downloads/)
-and install it the same way:
+[your account](get-edge-insights.md#newer-versions) and install it the same
+way:
 
 ```bash
 sudo apt install ./edge-insights-<version>-linux-x86_64.deb

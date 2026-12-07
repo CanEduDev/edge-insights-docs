@@ -1,12 +1,14 @@
 # Settings
 
 Settings configures the buses, anomaly detection, storage, and the license.
-Open it from **Settings** in the portal sidebar. The page has three tabs:
+Open it from **Settings** in the portal sidebar. The page has these tabs:
 
 - **Buses**: one entry per bus, with its bus settings, DBC file, J1939
   Mode, Boot Autostart, baseline, and known CAN IDs.
 - **Detection**: anomaly thresholds for all buses.
 - **Device**: storage, retention, the license, and the setup wizard.
+- **Wi-Fi**: the Wi-Fi network and the hotspot. Only on the
+  [Kvaser Edge](../getting-started/kvaser-edge.md).
 
 ## Buses
 
@@ -22,8 +24,8 @@ does not affect the other buses.
 
 - **Bring up** on an entry starts recording on that bus. When the entry is
   open, it saves your changes first. The button stays disabled until a
-  nominal bitrate is set, and while the channel of the bus is not
-  connected. A device that joins a bus at the wrong bitrate
+  nominal bitrate is set, while the channel of the bus is not connected,
+  and while there is no active license. A device that joins a bus at the wrong bitrate
   disturbs the other devices on it, so Edge Insights never brings the bus
   up on a guessed rate.
 - **Bring down** on an entry stops recording on that bus. Data recorded just
@@ -352,31 +354,118 @@ installation. To get a license key, see
 
 To activate, enter your license key and select **Activate**. The machine
 needs an internet connection to activate. After activation, Edge Insights
-runs offline.
+runs offline until the license expires.
 
 ![License: not activated](../images/portal/license/not-activated.png)
 
-Once activated, the card shows a masked key, the expiry date, and when the
-license was last checked:
+If the key is already activated on as many devices as it allows, activation
+says so. Deactivate the license on another device first, then activate it
+again.
+
+Once activated, the card shows a masked key, the date the license is valid
+until, and when the license was last checked. A Kvaser Edge license has no
+expiry, and the card shows **No expiry**.
 
 ![License: valid](../images/portal/license/valid.png)
 
+The license expires on the date shown, by the clock of the device. The date
+is in the time zone of the device. From 90 days before the
+expiry, Home and the License card show the expiry date. To renew the
+license, contact support@canedudev.com. A renewal keeps the same key. A
+device with an internet connection picks up the renewal within a day, or
+when Edge Insights starts.
+
 To move a license to a different machine, deactivate it here first. Select
-**Deactivate on this machine**, then **Yes, deactivate**. This frees the
-activation, so the same key can be used on another machine.
+**Deactivate on this machine**, then **Yes, deactivate**. This needs an
+internet connection. It frees the activation, so the same key can be used
+on another machine. If you cannot deactivate the license on the old
+machine, contact support@canedudev.com.
 
 ![License: deactivate confirmation](../images/portal/license/deactivate-confirm.png)
 
-You can also deactivate a license without access to the machine it is
-activated on, from the
-[License keys](https://www.canedudev.com/my-account/api-keys/) page of your
-canedudev.com account.
+When the license is not activated or has expired, Home shows a warning.
 
-When the license is not activated, has expired, or has a key that is not
-valid, Home shows a warning. Its **Activate** button opens the Device tab.
+#### Without an active license
+
+Recording and importing need an active license. Without one, or after the
+license expires:
+
+- You cannot bring a bus up. **Bring up** and **Bring up all** are disabled.
+- Buses do not start recording at boot.
+- You cannot import a log, except the bundled demo data.
+- A recording that runs when the license expires stops within a minute.
+
+You can still view the dashboards, analyze the data you recorded, and
+export it.
 
 ### Setup wizard
 
 **Re-run setup wizard** opens the
 [setup wizard](../getting-started/first-run.md#running-the-wizard-again)
 again.
+
+## Wi-Fi
+
+The Wi-Fi tab is only on the
+[Kvaser Edge](../getting-started/kvaser-edge.md). On other devices, the
+operating system manages Wi-Fi. A change on this tab applies at once,
+without **Save**.
+
+### Current network
+
+The top of the tab shows the network that the device is connected to: its
+name, signal, security, band and channel, and the IP address, gateway, DNS
+servers and MAC address of the device. There is no Disconnect button. The
+device always tries to stay on one of its saved networks. To switch
+networks, select **Connect** on another network. To stop using a network,
+select **Forget** on it.
+
+The IPv4 settings of the current network are **Automatic (DHCP)** or
+**Static**. For a static address, enter the address, the prefix, the
+gateway and the DNS servers, then select **Save**. Each saved network has
+its own IPv4 setting.
+
+### Available Networks
+
+The tab scans for networks when you open it. Select the refresh button to
+scan again. Each network shows its name, signal and security. Select
+**Connect** and enter the password to join a network. **Show password**
+shows what you typed.
+
+A network that the device cannot join shows **Not supported**, e.g. a
+WPA-Enterprise or WEP network. If the device shows
+**Not supported: 2.4 GHz only** on a network, contact
+support@canedudev.com.
+
+When the password is wrong, the tab says **Wrong password.** When the
+device cannot join for another reason, move the device closer to the
+access point and try again. A failed join does not take the device off
+its current network.
+
+### Add a network
+
+Select **Add a network** to join a network that the scan does not show,
+e.g. a hidden network. Enter the network name, the security and the
+password. For a hidden network, check **Hidden network**. The security is
+**WPA2/WPA3 Personal**, **WPA3 Personal**, **WPA2 Personal** or **Open**.
+If the network is in range, the device connects to it now. Otherwise the
+device saves it and connects when it comes in range.
+
+### Saved networks
+
+The device joins its saved networks in the order of the list, when they are
+in range. Select **Move up** or **Move down** to change the order. A
+network that you connect to moves to the top. While the device is on a
+working network, it stays on it. When it loses the network, it joins the
+highest saved network in range, and keeps trying until one connects.
+
+**Forget network** removes a network. Forgetting the current network asks
+you to confirm.
+
+### Hotspot
+
+The device always runs a Wi-Fi hotspot, so the portal stays reachable. The
+hotspot card shows its name, its password and the portal address. Select
+**Show password** to see the password. Select **Show QR code** to join the
+hotspot by scanning the code with a phone camera. See
+[Connect to the portal](../getting-started/kvaser-edge.md#connect-to-the-portal).

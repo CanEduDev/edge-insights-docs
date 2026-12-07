@@ -20,6 +20,9 @@ files that hold raw CAN frames, not files of decoded signal values.
 The largest log file you can upload is 500 MB. A larger file is refused
 when you select it, with its size and the limit.
 
+Importing a log file needs an active license. The demo data does not. See
+[Without an active license](settings.md#without-an-active-license).
+
 To use the bundled demo data, select **Use demo data** at the top of the
 page. The demo data is a short CanEduDev Rover sample with its own DBC file.
 
