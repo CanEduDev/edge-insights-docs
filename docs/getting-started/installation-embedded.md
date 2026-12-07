@@ -9,6 +9,9 @@ Embedded devices install from a release tarball. This is also the only
 way to install on arm64. If you're installing on a laptop or desktop PC
 instead, see [Installing on a Linux desktop](installation-linux.md).
 
+A Kvaser Edge comes with Edge Insights installed. This page does not apply
+to it. See [Kvaser Edge](kvaser-edge.md).
+
 ## Requirements
 
 - An arm64 or x86_64 device. Tarballs are published for both
@@ -25,13 +28,12 @@ instead, see [Installing on a Linux desktop](installation-linux.md).
 
 1. Download the tarball for your architecture,
    `edge-insights-<version>-linux-arm64.tar.gz` or
-   `edge-insights-<version>-linux-x86_64.tar.gz`, from the
-   [Software Download](https://www.canedudev.com/my-account/software-downloads/)
-   page of your canedudev.com account. If you do not have an account yet,
-   see [Getting Edge Insights](get-edge-insights.md).
+   `edge-insights-<version>-linux-x86_64.tar.gz`, from the link in the
+   email you got with the software. If you do not have it yet, see
+   [Getting Edge Insights](get-edge-insights.md).
 
-    The page needs a login in a browser. Download the tarball on a PC,
-    then copy it to the device, e.g. with `scp`:
+    Download the tarball on a PC, then copy it to the device, e.g. with
+    `scp`:
 
     ```bash
     scp edge-insights-<version>-linux-arm64.tar.gz <user>@<device-hostname-or-ip>:
@@ -87,8 +89,8 @@ instead, see [Installing on a Linux desktop](installation-linux.md).
 ## Upgrade
 
 Download the new tarball from
-[Software Download](https://www.canedudev.com/my-account/software-downloads/)
-and copy it to the device. Extract it and run the installer again. The
+[your account](get-edge-insights.md#newer-versions) and copy it to the
+device. Extract it and run the installer again. The
 installer remembers the `--access` and `--boot-autostart` choices from the
 previous install, so a plain re-run keeps the device configured the way it
 was:

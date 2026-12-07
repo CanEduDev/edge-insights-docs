@@ -104,6 +104,33 @@ Only add names that actually resolve to this unit. Each entry widens what
 the check accepts, so an unused or stale entry is a small extra risk for
 no benefit.
 
+## Bring up or import is refused: no active license
+
+**Bring up** and **Bring up all** are disabled, and a tooltip says that
+bringing a bus up needs an active license. Import Log says that importing a
+log needs an active license.
+
+The license is not activated, or it has expired. Check the License card on
+the Device tab in Settings:
+
+- **Not activated**: enter your key and select **Activate**. See
+  [Activate the license](../getting-started/first-run.md#activate-the-license).
+- **Expired**: contact support@canedudev.com to renew the license.
+
+The demo data imports without a license.
+
+## Activation fails: the key is on too many devices
+
+Activation says that the key is already activated on as many devices as it
+allows. Deactivate the license on a device that no longer needs it. See
+[License](../portal/settings.md#license). Then activate it again. If you
+cannot reach that device, contact support@canedudev.com.
+
+## Activation fails: the license server cannot be reached
+
+Activation says that it cannot reach the license server. The machine needs
+an internet connection to activate. Check the connection and try again.
+
 ## Still stuck
 
 Use [Help & Support](../portal/support.md) in the portal to send your

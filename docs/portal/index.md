@@ -18,9 +18,10 @@ Home is the starting point. The header shows the name of the machine, the
 Edge Insights version, and whether all services run. The Logs page lists
 each service. Below the header, Home shows:
 
-- **Warnings**: a license that is not activated, has expired, or has a key
-  that is not valid, with an **Activate** button that opens the Device tab
-  in Settings. Home also warns when a bus had anomalies in the last 24
+- **Warnings**: a license that is not activated, with an **Activate**
+  button that opens the Device tab in Settings, or a license that has
+  expired. From 90 days before the license expires, Home shows the expiry
+  date. Home also warns when a bus had anomalies in the last 24
   hours, with a link to Bus Health.
 - **Last Frame**: when the last CAN frame arrived, and on which bus.
 - **Anomalies (24h)**: anomalies on all buses in the last 24 hours, and how

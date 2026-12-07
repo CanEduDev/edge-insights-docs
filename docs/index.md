@@ -10,7 +10,8 @@ Each recorded channel is a bus, with its own name, settings, DBC file and
 stored data.
 
 Edge Insights runs on Windows PCs, Linux PCs, and embedded Linux devices,
-on x86_64 and arm64.
+on x86_64 and arm64. CanEduDev also delivers it installed on the
+[Kvaser Edge](getting-started/kvaser-edge.md).
 
 ## Requirements
 
@@ -36,10 +37,12 @@ Edge Insights requires that ports 36300 and 36302 are available and unbound.
 
 ## Getting started
 
-- [Get Edge Insights](getting-started/get-edge-insights.md): order a
-  license and download the software
+- [Get Edge Insights](getting-started/get-edge-insights.md): request the
+  software and a license key
 - [Install on Windows](getting-started/installation-windows.md)
 - [Install on a Linux desktop](getting-started/installation-linux.md)
 - [Install on an embedded device](getting-started/installation-embedded.md)
+- [Kvaser Edge](getting-started/kvaser-edge.md): connect to a device that
+  comes with Edge Insights installed
 - [First run](getting-started/first-run.md): open the portal and start
   capturing

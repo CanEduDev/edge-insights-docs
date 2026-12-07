@@ -22,8 +22,8 @@ wizard is optional. Select **Skip setup** on the first step to go straight
 to Home. You can run it later from **Re-run setup wizard** on the Device tab
 in Settings. See [Running the wizard again](#running-the-wizard-again).
 
-The wizard saves nothing until its last step. The license is the
-exception: activation applies at once. Until the last step, you can go
+The wizard saves nothing until its last step. The license and Wi-Fi are
+the exceptions: activation and Wi-Fi changes apply at once. Until the last step, you can go
 **Back** and change any step. The settings take effect when you finish the
 last step.
 
@@ -32,12 +32,20 @@ last step.
 
     ![Setup wizard: Welcome](../images/getting-started/setup-wizard-01-welcome.png)
 
+    On the [Kvaser Edge](kvaser-edge.md), a **Wi-Fi** step comes next. Join
+    a network to give the device an internet connection, e.g. to activate
+    the license. The step lists the available networks and the saved
+    networks, and you can add a network. A Wi-Fi change applies at once.
+    The step is optional. Select **Next** to go on. See
+    [Wi-Fi](../portal/settings.md#wi-fi) for the full Wi-Fi settings.
+
 2. **License**: enter your license key and select **Activate**. The machine
-   needs an internet connection to activate. **Get license** opens the store
-   if you do not have a key yet. Select **Skip for now** to activate later in
-   Settings. See [Activate the license](#activate-the-license). When the
-   license is already valid, the step shows the key and its end date, and
-   the button reads **Next**.
+   needs an internet connection to activate. **Request a license** opens an
+   email to CanEduDev if you do not have a key yet. Select **Skip for now**
+   to activate later in Settings. See
+   [Activate the license](#activate-the-license). When the license is
+   already valid, the step shows the key and the date it is valid until,
+   and the button reads **Next**.
 
     ![Setup wizard: License](../images/getting-started/setup-wizard-02-license.png)
 
@@ -132,17 +140,16 @@ select **Bring up all** in [Settings](../portal/settings.md#buses).
 
 ## Activate the license
 
-1. Copy your license key from the
-   [License keys](https://www.canedudev.com/my-account/api-keys/) page of your
-   canedudev.com account. See
+1. Copy your license key from the email you got with the software. See
    [Getting Edge Insights](get-edge-insights.md) if you do not have a key
    yet.
 2. Enter the key in the License step of the setup wizard, or on the Device
    tab in Settings, and select **Activate**.
 
 The machine that runs Edge Insights needs an internet connection to
-activate. After activation, Edge Insights runs offline. Until the license is
-activated, Home shows a warning with an **Activate** button. See
+activate. After activation, Edge Insights runs offline until the license
+expires. Until the license is activated, Home shows a warning with an
+**Activate** button, and you cannot bring a bus up or import a log. See
 [License](../portal/settings.md#license) for details.
 
 ## Next steps
