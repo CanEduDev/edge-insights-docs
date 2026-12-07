@@ -1,17 +1,13 @@
 # Kvaser Edge
 
-The Kvaser Edge is a rugged in-vehicle device that CanEduDev delivers with
-Edge Insights installed. Edge Insights starts when the device starts. You
-do not install it yourself.
+A Kvaser Edge from CanEduDev comes with Edge Insights installed. Edge
+Insights starts when the device starts. You do not install it yourself.
 
 The license is activated before delivery and does not expire. The License
 card in Settings shows **No expiry**.
 
-## CAN channels
-
-The Kvaser Edge has four CAN channels, `can0` to `can3`. They appear in the
-[setup wizard](first-run.md#initial-setup) and in **Add bus** in Settings,
-like the channels of any other device.
+The CAN channels of the device appear in the
+[setup wizard](first-run.md#initial-setup) and in **Add bus** in Settings.
 
 ## Connect to the portal
 

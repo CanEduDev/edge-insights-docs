@@ -10,8 +10,8 @@ Each recorded channel is a bus, with its own name, settings, DBC file and
 stored data.
 
 Edge Insights runs on Windows PCs, Linux PCs, and embedded Linux devices,
-on x86_64 and arm64. CanEduDev also delivers it installed on the
-[Kvaser Edge](getting-started/kvaser-edge.md).
+on x86_64 and arm64. On a [Kvaser Edge](getting-started/kvaser-edge.md)
+from CanEduDev, Edge Insights comes installed.
 
 ## Requirements
 
