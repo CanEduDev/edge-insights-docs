@@ -1,9 +1,9 @@
 # Getting Edge Insights
 
 You get Edge Insights from [cededgeinsights.com](https://cededgeinsights.com).
-You request it with your email address. CanEduDev then emails you the
-software and a license key. You need the key to activate Edge Insights
-after you install it.
+You request it with your email address. You then get the download links
+and a license key. You need the key to activate Edge Insights after you
+install it.
 
 A Kvaser Edge comes with Edge Insights installed and its license activated.
 See [Kvaser Edge](kvaser-edge.md).
@@ -15,12 +15,21 @@ See [Kvaser Edge](kvaser-edge.md).
 2. Enter your email address and select **Request the software**. Use an
    email address that you can read.
 
-You get an email with the download links and your license key.
+    ![Request the software](../images/getting-started/get-edge-insights-01-request.png){ width="400" }
+
+The site then opens the download page, and emails you your license key and
+the download links. The request also creates a customer account for your
+email address.
 
 ## Download the software
 
-Download the file for your device from the links in the email, then
-continue with its install page:
+The download page shows the latest release, with one **Download** button
+for each file. The email has the same files. Select **SHA-256 checksum**
+under a file to see its checksum.
+
+![Download page](../images/getting-started/get-edge-insights-02-downloads.png){ width="600" }
+
+Download the file for your device, then continue with its install page:
 
 | Device | File | Install page |
 | --- | --- | --- |
@@ -31,13 +40,16 @@ continue with its install page:
 
 ## Your license key
 
-The license key is in the same email. You enter it in the portal after you
-install Edge Insights. See
+The email "Your Edge Insights trial key" holds your license key and the
+download links. Keep the key private.
+
+![Email with the license key](../images/getting-started/get-edge-insights-03-email.png){ width="400" }
+
+You enter the key in the portal after you install Edge Insights. See
 [Activate the license](first-run.md#activate-the-license).
 
-The key you get with the software is a trial license. It is valid for 30
-days. To keep using Edge Insights after the trial, contact
-support@canedudev.com for a license.
+The key is a trial license. It is valid for 30 days. To keep using Edge
+Insights after the trial, contact support@canedudev.com for a license.
 
 Each activation is tied to one device. One key can be active on a limited
 number of devices. To free an activation, deactivate the license on that
@@ -45,10 +57,15 @@ device. See [License](../portal/settings.md#license).
 
 ## Your account
 
-To find your downloads and your license key again, sign in at
-[cededgeinsights.com/account](https://cededgeinsights.com/account) with the
-email address you used. Select **Email me a sign-in link**, then open the
-link in the email.
+Your account lists your licenses, downloads and requests. It has no
+password. To sign in:
+
+1. Select **My Account** in the email, or open
+   [cededgeinsights.com/account](https://cededgeinsights.com/account).
+2. Enter your email address and select **Email me a sign-in link**.
+3. Open the link in the email that you get.
+
+The first sign-in also confirms your email address.
 
 ## Newer versions
 
