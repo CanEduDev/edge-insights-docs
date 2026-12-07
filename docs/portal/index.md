@@ -33,7 +33,8 @@ each service. Below the header, Home shows:
   last 24 hours, the baseline phase, and the DBC file. The state is
   **Recording**, **Starting**, **Failed** or **Stopped**. Extra badges show
   when the channel is not connected, or when analysis of the bus falls
-  behind or stops. The chart button opens Bus Overview for the bus, and the
+  behind or stops. When the channel is not connected, the bus load shows
+  a dash. The chart button opens Bus Overview for the bus, and the
   gear button opens its settings.
 - **Recent Anomalies**: the newest anomalies on all buses, with the bus of
   each. Select the arrow on a row to investigate it in Bus Health.

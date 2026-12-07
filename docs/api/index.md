@@ -34,6 +34,12 @@ Insights, or the unit's hostname or IP address from another machine on the
 network. If you have changed the portal port with `PORTAL_PORT`, use that
 port instead.
 
+Use an address that the unit knows as its own: `localhost`, its hostname,
+or the IP address of one of its network interfaces. The API refuses a
+request through any other name with `403 host_not_allowed`, e.g. a custom
+DNS record or a reverse proxy. See
+[The portal loads, but shows no data and every action fails](../troubleshooting/index.md#the-portal-loads-but-shows-no-data-and-every-action-fails).
+
 The examples on these pages use `localhost`, so you can copy and run them
 as they are on the unit itself. From another machine, replace `localhost`
 with the unit's address.

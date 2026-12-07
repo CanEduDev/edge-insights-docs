@@ -71,21 +71,22 @@ and its settings stay editable. While the other application holds the channel,
 **Bring up** can fail, or the bus settings saved in the portal may not
 apply.
 
-## The portal loads, but every save or upload fails
+## The portal loads, but shows no data and every action fails
 
-The portal opens normally and shows current data, but any action that
-changes something, e.g. saving settings, uploading a DBC file, or
-bringing a bus up, shows a toast like "Failed to save settings. See
-details." Expanding the details shows:
+The portal page opens, but it shows no data, and any action, e.g. saving
+settings or uploading a DBC file, shows a toast like "Failed to save
+settings. See details." Expanding the details shows:
 
 ```json
 { "error": "host_not_allowed", "message": "Request Host is not an address of this unit" }
 ```
 
 This happens when you reach the unit through a name it doesn't recognize
-as its own: a custom DNS record, a reverse proxy, or a tunnel.
+as its own: a custom DNS record, a reverse proxy, or a tunnel. Every API
+request must name the unit by one of its own addresses: `localhost`, its
+hostname, or the IP address of one of its network interfaces.
 
-Add the name (or IP) to `PORTAL_ALLOWED_HOSTS`, a comma-separated list of
+Add the name or IP address to `PORTAL_ALLOWED_HOSTS`, a comma-separated list of
 extra values the check accepts. Ports are ignored:
 
 ```
