@@ -22,7 +22,8 @@ does not affect the other buses.
 
 - **Bring up** on an entry starts recording on that bus. When the entry is
   open, it saves your changes first. The button stays disabled until a
-  nominal bitrate is set. A device that joins a bus at the wrong bitrate
+  nominal bitrate is set, and while the channel of the bus is not
+  connected. A device that joins a bus at the wrong bitrate
   disturbs the other devices on it, so Edge Insights never brings the bus
   up on a guessed rate.
 - **Bring down** on an entry stops recording on that bus. Data recorded just
@@ -76,9 +77,10 @@ changes of the previous bus are discarded.
 ### Missing channel
 
 If the channel of a bus is not connected, recording stops on that bus only.
-The other buses keep recording. The open entry shows a warning. Reconnect
-the channel, then select **Bring up**. On Linux, recording also starts
-again on its own if the channel is back within about 30 seconds.
+The other buses keep recording. The open entry shows a warning, and
+**Bring up** is disabled until the channel is connected. Connect the
+channel, then select **Bring up**. On Linux, recording also starts again on
+its own if the channel is back within about 30 seconds.
 
 ![Channel not connected](../images/portal/settings/interface-missing.png)
 
@@ -157,6 +159,13 @@ of the CAN ID, so the same message arrives with a different CAN ID from
 every device that sends it. Matching by PGN ignores that address, so one
 entry covers every sender of the message, including devices that appear on
 the bus later.
+
+A DBC file can declare the same PGN more than once, with a different source
+address in each CAN ID, e.g. for a left and a right joystick module. Each
+frame then decodes as the message of its own source address. A frame from a
+source address that the DBC file does not declare for that PGN decodes as
+the message declared with source address 0xFE. Without one, it decodes as
+the last message declared for that PGN.
 
 The setting applies to the whole pipeline, not only to decoding. It
 controls how DBC messages are matched, and how the known IDs list and the

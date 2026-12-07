@@ -81,8 +81,8 @@ instead, see [Installing on a Linux desktop](installation-linux.md).
     record and upload a DBC file to start decoding signals.
 
     Reaching the device through a custom DNS name, a reverse proxy, or a
-    tunnel instead of its hostname or IP needs an extra step: see
-    [The portal loads, but every save or upload fails](../troubleshooting/index.md#the-portal-loads-but-every-save-or-upload-fails).
+    tunnel instead of its hostname or IP needs an extra step. See
+    [The portal loads, but shows no data and every action fails](../troubleshooting/index.md#the-portal-loads-but-shows-no-data-and-every-action-fails).
 
 ## Upgrade
 
