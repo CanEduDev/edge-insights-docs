@@ -12,14 +12,14 @@ Open it from **Settings** in the portal sidebar. The page has these tabs:
 
 ## Buses
 
-A bus is one recorded channel, with its own name, settings, DBC file and
+A bus is one recorded channel, with its own name, settings, DBC file, and
 stored data. Edge Insights records from all buses at the same time.
 
 The Buses tab lists each bus. Each entry shows the bus name, the channel,
-and the state: **Recording**, **Starting**, **Failed** or **Stopped**.
+and the state: **Recording**, **Starting**, **Failed**, or **Stopped**.
 Select an entry to open its settings.
 
-Each bus starts, stops and resets on its own. A bus that fails or stops
+Each bus starts, stops, and resets on its own. A bus that fails or stops
 does not affect the other buses.
 
 - **Bring up** on an entry starts recording on that bus. When the entry is
@@ -275,11 +275,11 @@ The **Delete data** card holds two actions for this bus only. Both delete
 recorded data permanently and cannot be undone. Both are disabled while
 the bus is recording. Select **Bring down** first.
 
-- **Clear bus data** deletes the recorded frames, decoded signals and
+- **Clear bus data** deletes the recorded frames, decoded signals, and
   analysis results of the bus, including its baseline. The bus and its
   settings stay. Select **Yes, clear data** to confirm.
 - **Remove bus** removes the bus and deletes its recorded frames, decoded
-  signals and analysis results. Select **Yes, remove** to confirm.
+  signals, and analysis results. Select **Yes, remove** to confirm.
 
 The other buses are not affected.
 
@@ -414,15 +414,15 @@ without **Save**.
 ### Current network
 
 The top of the tab shows the network that the device is connected to: its
-name, signal, security, band and channel. It also shows the IP address,
-gateway, DNS servers and MAC address of the device. There is no Disconnect button. The
+name, signal, security, band, and channel. It also shows the IP address,
+gateway, DNS servers, and MAC address of the device. There is no Disconnect button. The
 device always tries to stay on one of its saved networks. To switch
 networks, select **Connect** on another network. To stop using a network,
 select **Forget network** on it in Saved networks.
 
 The IPv4 settings of the current network are **Automatic (DHCP)** or
 **Static**. For a static address, enter the address, the prefix, the
-gateway and the DNS servers, then select **Save**. Each saved network has
+gateway, and the DNS servers, then select **Save**. Each saved network has
 its own IPv4 setting.
 
 ![Wi-Fi: current network](../images/portal/settings/wifi/current.png)
@@ -430,7 +430,7 @@ its own IPv4 setting.
 ### Available Networks
 
 The tab scans for networks when you open it. Select **Scan** to scan
-again. Each network shows its name, signal, band and security. The list
+again. Each network shows its name, signal, band, and security. The list
 shows the strongest networks. Select **Show all networks** to see all of
 them. Select
 **Connect** and enter the password to join a network. **Show password**
@@ -451,9 +451,9 @@ its current network.
 ### Add a network
 
 Select **Add a network** to join a network that the scan does not show,
-e.g. a hidden network. Enter the network name, the security and the
+e.g. a hidden network. Enter the network name, the security, and the
 password. For a hidden network, check **Hidden network**. The security is
-**WPA2/WPA3 Personal**, **WPA3 Personal**, **WPA2 Personal** or **Open**.
+**WPA2/WPA3 Personal**, **WPA3 Personal**, **WPA2 Personal**, or **Open**.
 If the network is in range, the device connects to it at once. Otherwise the
 device saves it and connects when it comes in range.
 
@@ -474,7 +474,7 @@ you to confirm.
 ### Hotspot
 
 The device always runs a Wi-Fi hotspot, so the portal stays reachable. The
-hotspot card shows its name, its password and the portal address. Select
+hotspot card shows its name, its password, and the portal address. Select
 **Show password** to see the password. Select **Show QR code** to join the
 hotspot by scanning the code with a phone camera. See
 [Connect to the portal](../getting-started/kvaser-edge.md#connect-to-the-portal).

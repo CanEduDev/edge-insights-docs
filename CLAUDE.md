@@ -22,6 +22,8 @@ Readers are international engineers, and many are not native English speakers.
   qualifiers can stay in parentheses, e.g. a unit range "(1–60 minutes)", "(the default)", or a command name.
 - **Parentheses around examples:** use a comma and "e.g.", without parentheses, e.g. ", e.g. analytics database, uploaded
   DBC files". Use "i.e." the same way for a restatement.
+- **Serial comma:** in a list of three or more, put a comma before the last "and" or "or", e.g. "its name, settings,
+  DBC file, and stored data".
 - **Filler clauses:** remove clauses such as "no manual setup needed" when the sentence is complete without them.
 
 Check for remaining em dashes after a pass with `grep -rn "—" docs/`.

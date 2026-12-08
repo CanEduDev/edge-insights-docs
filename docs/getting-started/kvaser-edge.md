@@ -14,7 +14,7 @@ The CAN channels of the device appear in the
 The device runs its own Wi-Fi hotspot. The hotspot is always on, so you can
 always reach the portal through it.
 
-1. On a laptop, tablet or phone, join the Wi-Fi network
+1. On a laptop, tablet, or phone, join the Wi-Fi network
    `edge-insights-<serial>`, where `<serial>` is the serial number of the
    device. The password comes with the device on delivery.
 2. Open `http://192.168.50.1:36300` in a browser.
@@ -25,7 +25,7 @@ it is set up. It is not reachable on the Ethernet ports or on the Wi-Fi
 network that the device joins. The portal has no login. This keeps it off
 the vehicle network and the site network.
 
-The **Wi-Fi** tab in Settings shows the name, password and portal address
+The **Wi-Fi** tab in Settings shows the name, password, and portal address
 of the hotspot. Select **Show QR code** to join the hotspot by scanning the
 code with a phone camera. See [Wi-Fi](../portal/settings.md#wi-fi).
 
@@ -73,6 +73,6 @@ Kvaser Edge.
 
 /// warning
 Do not factory reset the Kvaser Edge. A factory reset deletes all recorded
-data, the settings and the license. If the device was reset, contact
+data, the settings, and the license. If the device was reset, contact
 support@canedudev.com.
 ///

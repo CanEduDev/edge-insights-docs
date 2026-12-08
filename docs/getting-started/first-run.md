@@ -85,7 +85,7 @@ last step.
     Select **Clear existing data of the checked channels first** to start
     from a clean state, e.g. on a device moved to a different bus. It is off
     by default. When you finish setup, it deletes the recorded frames,
-    decoded signals and learned baseline of each checked channel. The DBC
+    decoded signals, and learned baseline of each checked channel. The DBC
     file and the settings are kept.
 
     ![Setup wizard: CAN channels](../images/getting-started/setup-wizard-04-can-channels.png){ width="360" }
