@@ -41,7 +41,7 @@ Install the drivers, then select **Refresh** in the Add bus dialog.
 
 ## Sharing the CAN bus with other tools
 
-While a bus records, Edge Insights owns and configures its channel. It
+While a bus is recording, Edge Insights owns and configures its channel. It
 sets the bus parameters and brings the channel on when recording starts,
 and takes it back down when recording stops.
 
@@ -57,7 +57,7 @@ but they must not try to reconfigure it:
   effect.
 - **Linux (SocketCAN)**: other processes can open sockets on the same
   interface to read or write frames, but avoid running `ip link set` on
-  that interface while the bus records. Changing the interface state
+  that interface while the bus is recording. Changing the interface state
   from outside can leave it out of sync with what Edge Insights expects.
 
 If you need a tool to have exclusive control of the channel, e.g. to

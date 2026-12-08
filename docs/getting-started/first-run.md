@@ -125,7 +125,7 @@ settings later. The wizard starts from the saved settings. As on the first
 run, nothing is saved until the last step.
 
 If Edge Insights is recording when the wizard opens, the Welcome step shows
-a warning that names the buses that record. Setup stops the recording
+a warning that names the buses that are recording. Setup stops the recording
 before it continues. The warning has two buttons:
 
 - **Stop recording & continue** stops the recording on every bus and

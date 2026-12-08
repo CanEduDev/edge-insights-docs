@@ -67,7 +67,7 @@ of that bus are imported into the bus of the selected channel.
 
 ## Restrictions
 
-An import is refused while the bus of the selected channel records. The
+An import is refused while the bus of the selected channel is recording. The
 page then shows a warning with a **Bring down** button, so you can stop
 recording on that bus first. The other buses keep recording.
 
