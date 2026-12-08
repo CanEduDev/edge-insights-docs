@@ -8,7 +8,7 @@ of the download endpoints.
 ## GET /api/v0/logs/buses { #logs-buses }
 
 List the buses the unit knows about. A bus is a channel with its own name,
-settings, DBC file and stored data. The download endpoints need a `bus`
+settings, DBC file, and stored data. The download endpoints need a `bus`
 value, so this is where a script starts.
 
 The list covers every configured bus and every bus with stored data. A
@@ -318,7 +318,7 @@ how many are waiting behind it.
 
 With `id=<token>`, the response also follows that specific export:
 
-- `id_state`: one of `"queued"`, `"active"`, `"done"` or `"unknown"`.
+- `id_state`: one of `"queued"`, `"active"`, `"done"`, or `"unknown"`.
   `"done"` means the stream ended. It cannot tell a finished download
   apart from a client that disconnected partway through. The unit keeps
   `"done"` for the most recent exports only. `"unknown"` means the

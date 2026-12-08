@@ -27,7 +27,7 @@ top of the page names the file in your Downloads folder.
 
 Export file names start with the bus name, followed by the start and end
 times in UTC, e.g. `Powertrain_20260722-100000_20260722-110000.log`.
-Characters that are not letters, digits, `-` or `_` become `_`.
+Characters that are not letters, digits, `-`, or `_` become `_`.
 
 ![Export finished](../images/portal/export-log/done.png)
 

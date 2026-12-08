@@ -6,7 +6,7 @@ the dashboards of a local web portal. All data stays on the device;
 no cloud connection is required.
 
 Edge Insights can record from more than one CAN channel at the same time.
-Each recorded channel is a bus, with its own name, settings, DBC file and
+Each recorded channel is a bus, with its own name, settings, DBC file, and
 stored data.
 
 Edge Insights runs on Windows PCs, Linux PCs, and embedded Linux devices,

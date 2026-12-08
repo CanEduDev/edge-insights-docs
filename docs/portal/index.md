@@ -32,7 +32,7 @@ each service. Below the header, Home shows:
 - **Buses**: a table with one row per bus. It shows the bus name and
   channel, the state, the bus load, the error frames and anomalies in the
   last 24 hours, the baseline phase, and the DBC file. The state is
-  **Recording**, **Starting**, **Failed** or **Stopped**. Extra badges show
+  **Recording**, **Starting**, **Failed**, or **Stopped**. Extra badges show
   when the channel is not connected, or when analysis of the bus falls
   behind or stops. When the channel is not connected, the bus load shows
   a dash. The chart button opens Bus Overview for the bus, and the

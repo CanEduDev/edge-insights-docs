@@ -33,7 +33,7 @@ Choose the **Channel** to import into, its **Nominal bitrate**, and the
 
 Import Log imports into the bus of the selected channel. The list shows the
 bus name next to each channel that has a bus. When you select such a
-channel, the form fills in the DBC file, J1939 Mode and bitrates of its
+channel, the form fills in the DBC file, J1939 Mode, and bitrates of its
 bus.
 
 If the channel has no bus, the import creates one. The new bus gets a name

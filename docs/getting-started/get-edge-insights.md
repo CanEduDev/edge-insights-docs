@@ -57,7 +57,7 @@ device. See [License](../portal/settings.md#license).
 
 ## Your account
 
-Your account lists your licenses, downloads and requests. It has no
+Your account lists your licenses, downloads, and requests. It has no
 password. To sign in:
 
 1. Select **My Account** in the email, or open
