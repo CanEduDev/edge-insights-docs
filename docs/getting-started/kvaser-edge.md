@@ -54,8 +54,10 @@ The network that you connect to decides the band:
   2.4 GHz, and the hotspot moves to 5 GHz.
 - On a 5 GHz network, the hotspot moves to 2.4 GHz.
 
-Phones and laptops on the hotspot stay connected when it moves. The Wi-Fi
-country of the device is set before delivery.
+Phones and laptops on the hotspot usually stay connected when it moves.
+Sometimes the hotspot restarts on the other band instead. They then
+reconnect after a few seconds. The Wi-Fi country of the device is set
+before delivery.
 
 ## Remote access
 
