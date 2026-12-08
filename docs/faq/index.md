@@ -10,8 +10,8 @@ later in [Settings](../portal/settings.md).
 
 ## What happens when the license expires?
 
-Recording and importing stop. Within a minute, every bus stops recording,
-and you cannot bring a bus up or import a log. The data you recorded stays
+Within a minute, every bus stops recording. You cannot bring a bus up or
+import a log. The data you recorded stays
 on the device. You can still view it in the dashboards and export it. To
 renew the license, contact support@canedudev.com. See
 [Without an active license](../portal/settings.md#without-an-active-license).
