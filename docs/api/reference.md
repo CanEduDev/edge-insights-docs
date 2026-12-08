@@ -68,7 +68,7 @@ array always means "nothing there", never "could not check".
 | Value | Meaning |
 | --- | --- |
 | `online` | The channel is attached and bus-on. Recording can be running. |
-| `offline` | The channel is attached but bus-off. Bring the bus up before it records. |
+| `offline` | The channel is attached but bus-off. Bring the bus up to start recording. |
 | `disconnected` | The channel is not attached, e.g. the hardware was unplugged. A bus that holds only imported data is also `disconnected`. You can still download its stored data. |
 | `unknown` | The unit could not query its CAN backend, usually a missing or broken driver, so it cannot tell whether the channel is attached. |
 

@@ -56,15 +56,15 @@ new entry opens, so you can set its bus settings and bring it up.
 
 ![Add bus dialog](../images/portal/settings/add-bus.png){ width="500" }
 
-### Read-only while a bus records
+### Read-only while a bus is recording
 
-While a bus records, its bus settings, DBC file, J1939 Mode, baseline, and
+While a bus is recording, its bus settings, DBC file, J1939 Mode, baseline, and
 known CAN IDs are read-only. To change them, select **Bring down** first.
-These stay editable while the bus records: the name, **Boot Autostart**,
+These stay editable while the bus is recording: the name, **Boot Autostart**,
 and **Stop learning**. The settings of the other buses, the Detection tab,
 and the Device tab also stay editable.
 
-![Bus entry while the bus records](../images/portal/settings/bus-read-only.png)
+![Bus entry while the bus is recording](../images/portal/settings/bus-read-only.png)
 
 ### Saving changes
 
@@ -110,7 +110,7 @@ Each bus entry holds the settings of that bus.
 
 **Name** is the name of the bus. The portal shows it wherever it refers to
 the bus, and export file names start with it. Change it here, then select
-**Save**. You can change the name while the bus records. **Channel** shows
+**Save**. You can change the name while the bus is recording. **Channel** shows
 the channel the bus records from.
 
 ### Bit timing
@@ -198,7 +198,7 @@ list unchanged.
 **Boot Autostart** brings the bus up when Edge Insights starts. Each bus
 has its own setting. When it is off, the bus stays down until you select
 **Bring up**. The setting applies when you select **Save**, and you can
-change it while the bus records.
+change it while the bus is recording.
 
 This option appears only on installs that are set up to start at boot,
 which is a choice made when Edge Insights is installed. On a desktop
@@ -224,7 +224,7 @@ freezes the baseline and detects anomalies against it.
 - **Stop learning**: ends the learn phase early and freezes the baseline
   from what was learned so far. While learning runs, select **Stop
   learning** before you turn baseline learning off. Stop learning works
-  while the bus records.
+  while the bus is recording.
 - **Restart baseline learning**: discards the current baseline and starts
   over.
 
@@ -273,7 +273,7 @@ because each one sends the message with a different CAN ID.
 
 The **Delete data** card holds two actions for this bus only. Both delete
 recorded data permanently and cannot be undone. Both are disabled while
-the bus records. Select **Bring down** first.
+the bus is recording. Select **Bring down** first.
 
 - **Clear bus data** deletes the recorded frames, decoded signals and
   analysis results of the bus, including its baseline. The bus and its
