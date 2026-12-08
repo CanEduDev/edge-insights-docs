@@ -73,7 +73,7 @@ apply.
 
 ## The portal loads, but shows no data and every action fails
 
-The portal page opens, but it shows no data, and any action, e.g. saving
+The portal page opens, but it shows no data. Every action, e.g. saving
 settings or uploading a DBC file, shows a toast like "Failed to save
 settings. See details." Expanding the details shows:
 
@@ -123,7 +123,8 @@ The demo data imports without a license.
 
 Activation says that the key is already activated on as many devices as it
 allows. Deactivate the license on a device that no longer needs it. See
-[License](../portal/settings.md#license). Then activate it again. If you
+[License](../portal/settings.md#license). Then activate the license on
+this device again. If you
 cannot reach that device, contact support@canedudev.com.
 
 ## Activation fails: the license server cannot be reached

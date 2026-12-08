@@ -7,9 +7,9 @@ of the download endpoints.
 
 ## GET /api/v0/logs/buses { #logs-buses }
 
-List the buses the unit knows about. A bus is one recording: a channel with
-its own settings, DBC file and stored data. Every other endpoint on this
-page needs a `bus` value, so this is where a script starts.
+List the buses the unit knows about. A bus is a channel with its own name,
+settings, DBC file and stored data. The download endpoints need a `bus`
+value, so this is where a script starts.
 
 The list covers every configured bus and every bus with stored data. A
 configured bus that has recorded nothing is also listed.
@@ -69,7 +69,7 @@ array always means "nothing there", never "could not check".
 | --- | --- |
 | `online` | The channel is attached and bus-on. Recording can be running. |
 | `offline` | The channel is attached but bus-off. Bring the bus up before it records. |
-| `disconnected` | The channel is not attached, e.g. the hardware was unplugged, or the bus holds only imported data. The stored data is still downloadable. |
+| `disconnected` | The channel is not attached, e.g. the hardware was unplugged. A bus that holds only imported data is also `disconnected`. You can still download its stored data. |
 | `unknown` | The unit could not query its CAN backend, usually a missing or broken driver, so it cannot tell whether the channel is attached. |
 
 The list carries no timestamps. To find the stored time range of one bus,
@@ -108,11 +108,11 @@ and retention behavior.
 
 ```bash
 # Everything recorded on one bus, as the binary stream:
-curl -fO 'http://localhost:36300/api/v0/logs/raw?bus=b1a2b3c4d'
+curl -fOJ 'http://localhost:36300/api/v0/logs/raw?bus=b1a2b3c4d'
 ```
 
-The download file name starts with the bus name, e.g.
-`Powertrain-raw.zst`.
+`-J` saves the file under the name that the unit sends. The name starts
+with the bus name, e.g. `Powertrain-raw.zst`.
 
 ### Output formats
 
@@ -319,9 +319,9 @@ how many are waiting behind it.
 With `id=<token>`, the response also follows that specific export:
 
 - `id_state`: one of `"queued"`, `"active"`, `"done"` or `"unknown"`.
-  `"done"` is kept for the most recent exports only. `"unknown"` means the
-  download never reached the server. `"done"` means the stream ended. It
-  cannot tell a finished download apart from a client that disconnected
-  partway through.
+  `"done"` means the stream ended. It cannot tell a finished download
+  apart from a client that disconnected partway through. The unit keeps
+  `"done"` for the most recent exports only. `"unknown"` means the
+  download never reached the server.
 - `id_filename`: the file name the export is served under, once it starts
   streaming.

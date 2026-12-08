@@ -12,19 +12,19 @@ See [Kvaser Edge](kvaser-edge.md).
 
 1. Open [cededgeinsights.com](https://cededgeinsights.com) and select
    **Download Edge Insights**.
-2. Enter your email address and select **Request the software**. Use an
-   email address that you can read.
+2. Enter your email address and select **Request the software**. The license
+   key and the download links go to this address.
 
     ![Request the software](../images/getting-started/get-edge-insights-01-request.png){ width="400" }
 
-The site then opens the download page, and emails you your license key and
-the download links. The request also creates a customer account for your
-email address.
+The site then opens the download page. It also sends you an email with
+your license key and the download links. The request creates an account
+for your email address.
 
 ## Download the software
 
 The download page shows the latest release, with one **Download** button
-for each file. The email has the same files. Select **SHA-256 checksum**
+for each file. The email has links to the same files. Select **SHA-256 checksum**
 under a file to see its checksum.
 
 ![Download page](../images/getting-started/get-edge-insights-02-downloads.png){ width="600" }
@@ -70,7 +70,7 @@ The first sign-in also confirms your email address.
 ## Newer versions
 
 Sign in to your account and download the new version. Then install it as
-described on the install page for your platform. An upgrade keeps your
+described on the install page for your device. An upgrade keeps your
 license activated.
 
 ## No email received

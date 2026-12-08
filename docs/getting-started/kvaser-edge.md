@@ -20,10 +20,10 @@ always reach the portal through it.
 2. Open `http://192.168.50.1:36300` in a browser.
    `http://edge-insights-<serial>.local:36300` also works.
 
-The portal answers only on the hotspot, and on remote access if it is set
-up. It does not answer on the Ethernet ports or on the Wi-Fi network that
-the device joins. The portal has no login, so this keeps it off the
-networks of the vehicle and the site.
+The portal is reachable only on the hotspot, and through remote access if
+it is set up. It is not reachable on the Ethernet ports or on the Wi-Fi
+network that the device joins. The portal has no login. This keeps it off
+the vehicle network and the site network.
 
 The **Wi-Fi** tab in Settings shows the name, password and portal address
 of the hotspot. Select **Show QR code** to join the hotspot by scanning the
@@ -31,8 +31,8 @@ code with a phone camera. See [Wi-Fi](../portal/settings.md#wi-fi).
 
 ## Internet connection
 
-The device needs an internet connection only for some tasks, e.g. to pick
-up a license renewal or to set its clock. Recording and analysis run
+The device needs an internet connection only for some tasks, e.g. to set its
+clock. Recording and analysis run
 offline.
 
 To connect the device to the internet, join a Wi-Fi network in the Wi-Fi
@@ -42,7 +42,7 @@ connection of the device. The Ethernet ports carry internet traffic only
 while Wi-Fi has none.
 
 A laptop or phone on the hotspot reaches the internet through the device.
-It cannot reach the Wi-Fi network of the site or a vehicle network.
+It cannot reach the site network or the vehicle network.
 
 ### Wi-Fi bands
 
@@ -66,7 +66,7 @@ Contact support@canedudev.com.
 
 CanEduDev updates Edge Insights on the Kvaser Edge. Contact
 support@canedudev.com for an update. Do not use the upgrade steps in
-[Installing on an Embedded Device](installation-embedded.md#upgrade) on a
+[Installing on an embedded device](installation-embedded.md#upgrade) on a
 Kvaser Edge.
 
 ## Factory reset

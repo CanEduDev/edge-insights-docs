@@ -36,8 +36,8 @@ port instead.
 
 Use an address that the unit knows as its own: `localhost`, its hostname,
 or the IP address of one of its network interfaces. The API refuses a
-request through any other name with `403 host_not_allowed`, e.g. a custom
-DNS record or a reverse proxy. See
+request through any other name, e.g. a custom DNS record or a reverse
+proxy. The response is `403 host_not_allowed`. See
 [The portal loads, but shows no data and every action fails](../troubleshooting/index.md#the-portal-loads-but-shows-no-data-and-every-action-fails).
 
 The examples on these pages use `localhost`, so you can copy and run them

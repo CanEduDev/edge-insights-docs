@@ -23,9 +23,9 @@ Each bus starts, stops and resets on its own. A bus that fails or stops
 does not affect the other buses.
 
 - **Bring up** on an entry starts recording on that bus. When the entry is
-  open, it saves your changes first. The button stays disabled until a
-  nominal bitrate is set, while the channel of the bus is not connected,
-  and while there is no active license. A device that joins a bus at the wrong bitrate
+  open, it saves your changes first. The button is disabled when no
+  nominal bitrate is set, when the channel of the bus is not connected, or
+  when there is no active license. A device that joins a bus at the wrong bitrate
   disturbs the other devices on it, so Edge Insights never brings the bus
   up on a guessed rate.
 - **Bring down** on an entry stops recording on that bus. Data recorded just
@@ -166,8 +166,8 @@ A DBC file can declare the same PGN more than once, with a different source
 address in each CAN ID, e.g. for a left and a right joystick module. Each
 frame then decodes as the message of its own source address. A frame from a
 source address that the DBC file does not declare for that PGN decodes as
-the message declared with source address 0xFE. Without one, it decodes as
-the last message declared for that PGN.
+the message declared with source address 0xFE. If the DBC file declares no
+such message, the frame decodes as the last message declared for that PGN.
 
 The setting applies to the whole pipeline, not only to decoding. It
 controls how DBC messages are matched, and how the known IDs list and the
@@ -359,27 +359,27 @@ runs offline until the license expires.
 ![License: not activated](../images/portal/license/not-activated.png)
 
 If the key is already activated on as many devices as it allows, activation
-says so. Deactivate the license on another device first, then activate it
+fails with a message. Deactivate the license on another device first, then activate it
 again.
 
 Once activated, the card shows a masked key, the date the license is valid
-until, and when the license was last checked. A Kvaser Edge license has no
-expiry, and the card shows **No expiry**.
+until, and when the license was last checked. For a license that does not
+expire, the card shows **No expiry**.
 
 ![License: valid](../images/portal/license/valid.png)
 
 The license expires on the date shown, by the clock of the device. The date
-is in the time zone of the device. From 90 days before the
-expiry, Home and the License card show the expiry date. To renew the
+is in the time zone of the device. From 90 days before the expiry, Home
+and the License card show the expiry date. To renew the
 license, contact support@canedudev.com. A renewal keeps the same key. A
 device with an internet connection picks up the renewal within a day, or
 when Edge Insights starts.
 
-To move a license to a different machine, deactivate it here first. Select
+To move a license to a different device, deactivate it here first. Select
 **Deactivate on this machine**, then **Yes, deactivate**. This needs an
 internet connection. It frees the activation, so the same key can be used
-on another machine. If you cannot deactivate the license on the old
-machine, contact support@canedudev.com.
+on another device. If you cannot deactivate the license on the old device,
+contact support@canedudev.com.
 
 ![License: deactivate confirmation](../images/portal/license/deactivate-confirm.png)
 
@@ -414,11 +414,11 @@ without **Save**.
 ### Current network
 
 The top of the tab shows the network that the device is connected to: its
-name, signal, security, band and channel, and the IP address, gateway, DNS
-servers and MAC address of the device. There is no Disconnect button. The
+name, signal, security, band and channel. It also shows the IP address,
+gateway, DNS servers and MAC address of the device. There is no Disconnect button. The
 device always tries to stay on one of its saved networks. To switch
 networks, select **Connect** on another network. To stop using a network,
-select **Forget** on it.
+select **Forget network** on it in Saved networks.
 
 The IPv4 settings of the current network are **Automatic (DHCP)** or
 **Static**. For a static address, enter the address, the prefix, the
@@ -454,7 +454,7 @@ Select **Add a network** to join a network that the scan does not show,
 e.g. a hidden network. Enter the network name, the security and the
 password. For a hidden network, check **Hidden network**. The security is
 **WPA2/WPA3 Personal**, **WPA3 Personal**, **WPA2 Personal** or **Open**.
-If the network is in range, the device connects to it now. Otherwise the
+If the network is in range, the device connects to it at once. Otherwise the
 device saves it and connects when it comes in range.
 
 ### Saved networks
@@ -463,7 +463,8 @@ The device joins its saved networks in the order of the list, when they are
 in range. Select **Move up** or **Move down** to change the order. A
 network that you connect to moves to the top. While the device is on a
 working network, it stays on it. When it loses the network, it joins the
-highest saved network in range, and keeps trying until one connects.
+first network in the list that is in range. It keeps trying until one
+connects.
 
 **Forget network** removes a network. Forgetting the current network asks
 you to confirm.

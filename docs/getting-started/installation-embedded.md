@@ -142,9 +142,9 @@ sudo ./install.sh --boot-autostart
 ```
 
 The installer remembers this choice, and `--no-boot-autostart` turns it
-off again. With it on, each bus in Settings gains a **Boot Autostart**
-option that controls whether recording on that bus also starts, or only the
-portal. See
+off again. With it on, each bus in Settings has a **Boot Autostart**
+option. When the option is on, recording on that bus starts at boot. When
+it is off, only the portal starts. See
 [Boot Autostart](../portal/settings.md#boot-autostart).
 
 ## Uninstall
