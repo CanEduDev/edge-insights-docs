@@ -39,6 +39,8 @@ last step.
     The step is optional. Select **Next** to go on. See
     [Wi-Fi](../portal/settings.md#wi-fi) for the full Wi-Fi settings.
 
+    ![Setup wizard: Wi-Fi](../images/getting-started/setup-wizard-wifi.png){ width="360" }
+
 2. **License**: enter your license key and select **Activate**. The machine
    needs an internet connection to activate. **Request a license** opens an
    email to CanEduDev if you do not have a key yet. Select **Skip for now**
