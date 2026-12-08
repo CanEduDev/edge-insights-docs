@@ -425,12 +425,18 @@ The IPv4 settings of the current network are **Automatic (DHCP)** or
 gateway and the DNS servers, then select **Save**. Each saved network has
 its own IPv4 setting.
 
+![Wi-Fi: current network](../images/portal/settings/wifi/current.png)
+
 ### Available Networks
 
-The tab scans for networks when you open it. Select the refresh button to
-scan again. Each network shows its name, signal and security. Select
+The tab scans for networks when you open it. Select **Scan** to scan
+again. Each network shows its name, signal, band and security. The list
+shows the strongest networks. Select **Show all networks** to see all of
+them. Select
 **Connect** and enter the password to join a network. **Show password**
 shows what you typed.
+
+![Wi-Fi: available networks](../images/portal/settings/wifi/available.png)
 
 A network that the device cannot join shows **Not supported**, e.g. a
 WPA-Enterprise or WEP network. If the device shows
@@ -462,6 +468,8 @@ highest saved network in range, and keeps trying until one connects.
 **Forget network** removes a network. Forgetting the current network asks
 you to confirm.
 
+![Wi-Fi: saved networks](../images/portal/settings/wifi/saved.png)
+
 ### Hotspot
 
 The device always runs a Wi-Fi hotspot, so the portal stays reachable. The
@@ -469,3 +477,5 @@ hotspot card shows its name, its password and the portal address. Select
 **Show password** to see the password. Select **Show QR code** to join the
 hotspot by scanning the code with a phone camera. See
 [Connect to the portal](../getting-started/kvaser-edge.md#connect-to-the-portal).
+
+![Wi-Fi: hotspot](../images/portal/settings/wifi/hotspot.png)
